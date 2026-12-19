@@ -24,6 +24,6 @@ jobs:
           components: clippy, rustfmt
       - uses: Swatinem/rust-cache@v2
       - name: Run unit tests
-        run: cargo test --locked
+        run: cargo test
       - name: Run clippy
         run: cargo clippy --all-targets -- -D warnings

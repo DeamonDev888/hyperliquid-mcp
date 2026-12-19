@@ -6,7 +6,6 @@ rust-version = "1.85"
 description = "Serveur MCP Rust complet pour Hyperliquid (LiteMCP + MCP Control) : gestion wallet/Agent Wallet, Perps, Spot, TWAP, Scale, Compte Unifié, Vaults, Staking, Sous-comptes et Transferts."
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/DeamonDev888/hyperliquid-mcp"
-homepage = "https://deamondev888.github.io/hyperliquid-mcp/"
 documentation = "https://deamondev888.github.io/hyperliquid-mcp/"
 readme = "README.md"
 keywords = ["hyperliquid", "mcp", "trading", "defi", "litemcp"]
