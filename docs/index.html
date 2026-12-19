@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>hyperliquid-mcp — Guide Agent & Multi-OS (Windows, macOS, Linux)</title>
+  <meta name="description" content="Guide d'installation et d'exécution multi-OS (Windows, macOS, Linux) du serveur MCP Rust hyperliquid-mcp pour agents IA et bots de trading Python, TypeScript et Rust." />
+  <style>
+    :root {
+      --bg: #070d11;
+      --surface: #0e181f;
+      --surface-2: #13222c;
+      --border: #1e3442;
+      --accent: #50e3c2;
+      --accent-soft: rgba(80, 227, 194, 0.12);
+      --text: #e6f2f5;
+      --muted: #8fa8b5;
+      --code-bg: #091218;
+      --warn: #f5b942;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 32px 20px 80px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 28px;
+      margin-bottom: 36px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(80, 227, 194, 0.3);
+    }
+    h1 { font-size: 2.3rem; margin: 0 0 10px; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 1.08rem; margin: 0 0 20px; max-width: 780px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #041311;
+      border-color: var(--accent);
+    }
+    .btn:hover { opacity: 0.9; text-decoration: none; }
+    h2 {
+      font-size: 1.45rem;
+      margin: 42px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 { font-size: 1.1rem; margin: 22px 0 8px; color: var(--accent); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card h3 { margin-top: 0; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      margin: 10px 0 18px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #c9f7ec;
+    }
+    p code, li code {
+      background: var(--surface-2);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.86em;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      background: var(--surface);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    th { background: var(--surface-2); color: var(--accent); font-weight: 600; }
+    .note {
+      background: rgba(245, 185, 66, 0.08);
+      border-left: 3px solid var(--warn);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+      color: #f6e7c1;
+      font-size: 0.94rem;
+    }
+    footer {
+      margin-top: 60px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badges">
+        <span class="badge">Rust · LiteMCP 0.12.7</span>
+        <span class="badge">64 Outils MCP</span>
+        <span class="badge">Windows · macOS · Linux</span>
+        <span class="badge">MCP Control Ready</span>
+        <span class="badge">Zéro async · Zéro unsafe</span>
+      </div>
+      <h1>hyperliquid-mcp</h1>
+      <p class="subtitle">
+        Guide officiel pour <strong>agents IA</strong> et <strong>développeurs</strong> : installez, lancez et pilotez
+        Hyperliquid (Perps, Spot, Compte Unifié, TWAP, Scale, Vaults, Staking, Retraits) sur n'importe quel OS
+        via un simple endpoint HTTP JSON-RPC <code>POST /mcp</code>.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="llms.txt">📄 Version Agent (llms.txt)</a>
+        <a class="btn" href="https://github.com/DeamonDev888/hyperliquid-mcp/releases/latest">⬇ Releases 3 OS</a>
+        <a class="btn" href="https://crates.io/crates/hyperliquid-mcp">📦 crates.io</a>
+        <a class="btn" href="https://github.com/DeamonDev888/hyperliquid-mcp">🐙 GitHub</a>
+      </div>
+    </header>
+
+    <section id="install">
+      <h2>1. Installer & exécuter sur n'importe quel OS</h2>
+      <div class="tabs" data-group="os">
+        <button class="tab-btn active" data-tab="win">Windows (PowerShell)</button>
+        <button class="tab-btn" data-tab="mac">macOS (arm64 / x86_64)</button>
+        <button class="tab-btn" data-tab="linux">Linux (x86_64)</button>
+        <button class="tab-btn" data-tab="cargo">Cargo (Tous OS)</button>
+      </div>
+
+      <div class="tab-panel active" data-group="os" data-tab="win">
+        <pre><code># Téléchargement du binaire Windows x86_64 (aucune dépendance requise)
+Invoke-WebRequest -Uri "https://github.com/DeamonDev888/hyperliquid-mcp/releases/latest/download/hyperliquid-mcp-windows-x86_64.exe" -OutFile "hyperliquid-mcp.exe"
+
+# Lancement (port automatique 23080..=23099 + annonce MCP Control)
+.\hyperliquid-mcp.exe
+
+# Variante Testnet sur port fixe
+.\hyperliquid-mcp.exe --testnet --port 23085</code></pre>
+      </div>
+
+      <div class="tab-panel" data-group="os" data-tab="mac">
+        <pre><code># Apple Silicon (M1/M2/M3/M4) — remplacez aarch64 par x86_64 pour Mac Intel
+curl -fsSL -o hyperliquid-mcp "https://github.com/DeamonDev888/hyperliquid-mcp/releases/latest/download/hyperliquid-mcp-macos-aarch64"
+chmod +x hyperliquid-mcp
+
+# Lancement (Mainnet)
+./hyperliquid-mcp
+
+# Variante Testnet
+./hyperliquid-mcp --testnet --port 23085</code></pre>
+      </div>
+
+      <div class="tab-panel" data-group="os" data-tab="linux">
+        <pre><code># Téléchargement du binaire Linux x86_64
+curl -fsSL -o hyperliquid-mcp "https://github.com/DeamonDev888/hyperliquid-mcp/releases/latest/download/hyperliquid-mcp-linux-x86_64"
+chmod +x hyperliquid-mcp
+
+# Lancement en arrière-plan ou sous systemd
+./hyperliquid-mcp --port 23080</code></pre>
+      </div>
+
+      <div class="tab-panel" data-group="os" data-tab="cargo">
+        <pre><code># Installation universelle depuis crates.io (Rust >= 1.85)
+cargo install hyperliquid-mcp
+
+# Lancement
+hyperliquid-mcp</code></pre>
+      </div>
+
+      <div class="note">
+        <strong>MCP Control :</strong> au démarrage, le binaire s'annonce automatiquement dans
+        <code>%TEMP%/litemcp-registry/hyperliquid.json</code> (ou <code>$TMPDIR/litemcp-registry/hyperliquid.json</code>)
+        et se nettoie proprement à l'arrêt (<code>.anti_zombie()</code>).
+      </div>
+    </section>
+
+    <section id="protocol">
+      <h2>2. Contrat d'appel pour agents & scripts (HTTP JSON-RPC)</h2>
+      <p>
+        Chaque requête est un simple <code>POST http://127.0.0.1:23080/mcp</code> stateless.
+        Pour les clients MCP <code>2025-11-25</code> plus anciens, démarrez avec <code>--legacy</code>.
+      </p>
+      <pre><code>curl -sS -X POST http://127.0.0.1:23080/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -H "MCP-Protocol-Version: 2026-07-28" \
+  -H "Mcp-Method: tools/call" \
+  -H "Mcp-Name: market_all_mids" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+      "name": "market_all_mids",
+      "arguments": { "coins": ["BTC", "ETH", "HYPE"] },
+      "_meta": {
+        "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+        "io.modelcontextprotocol/clientCapabilities": {}
+      }
+    }
+  }'</code></pre>
+    </section>
+
+    <section id="sdks">
+      <h2>3. Brancher sur vos scripts & bots existants (Python / TypeScript / Rust)</h2>
+      <div class="tabs" data-group="lang">
+        <button class="tab-btn active" data-tab="py">Python</button>
+        <button class="tab-btn" data-tab="ts">TypeScript / Node</button>
+        <button class="tab-btn" data-tab="rs">Rust</button>
+      </div>
+
+      <div class="tab-panel active" data-group="lang" data-tab="py">
+        <pre><code>import requests
+
+def hl_call(tool: str, arguments: dict | None = None, url: str = "http://127.0.0.1:23080/mcp"):
+    r = requests.post(
+        url,
+        headers={
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "MCP-Protocol-Version": "2026-07-28",
+            "Mcp-Method": "tools/call",
+            "Mcp-Name": tool,
+        },
+        json={
+            "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+            "params": {
+                "name": tool, "arguments": arguments or {},
+                "_meta": {
+                    "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+                    "io.modelcontextprotocol/clientCapabilities": {},
+                },
+            },
+        },
+        timeout=30,
+    )
+    r.raise_for_status()
+    return r.json()["result"]["structuredContent"]
+
+print(hl_call("market_all_mids", {"coins": ["BTC", "HYPE"]}))</code></pre>
+      </div>
+
+      <div class="tab-panel" data-group="lang" data-tab="ts">
+        <pre><code>async function hlCall(tool: string, args: Record&lt;string, unknown&gt; = {}, url = "http://127.0.0.1:23080/mcp") {
+  const res = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "MCP-Protocol-Version": "2026-07-28",
+      "Mcp-Method": "tools/call",
+      "Mcp-Name": tool,
+    },
+    body: JSON.stringify({
+      jsonrpc: "2.0", id: 1, method: "tools/call",
+      params: {
+        name: tool, arguments: args,
+        _meta: {
+          "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+          "io.modelcontextprotocol/clientCapabilities": {},
+        },
+      },
+    }),
+  });
+  const data = await res.json();
+  return data.result.structuredContent;
+}
+
+console.log(await hlCall("account_summary"));</code></pre>
+      </div>
+
+      <div class="tab-panel" data-group="lang" data-tab="rs">
+        <pre><code>use litemcp::prelude::*;
+use serde_json::json;
+
+let client = Client::new("http://127.0.0.1:23080/mcp");
+let res = client.call_tool("market_all_mids", json!({ "coins": ["BTC", "ETH"] }))?;
+println!("{}", extract_tool_payload(&amp;res)?);</code></pre>
+      </div>
+    </section>
+
+    <section id="wallet">
+      <h2>4. Séquence recommandée pour un agent autonome</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>1. Découverte</h3>
+          <p>Appeler <code>wallet_status</code> puis <code>market_resolve_asset</code> pour vérifier le réseau (Mainnet/Testnet) et les décimales de taille.</p>
+        </div>
+        <div class="card">
+          <h3>2. Connexion Wallet</h3>
+          <p>Utiliser <code>wallet_connect_readonly</code> (lecture), ou un <strong>Agent Wallet</strong> via <code>wallet_generate_agent</code> + <code>wallet_approve_agent</code> (trading sans droit de retrait).</p>
+        </div>
+        <div class="card">
+          <h3>3. Compte Unifié & Trading</h3>
+          <p>Lire <code>account_summary</code> (Perps + Spot + <code>userAbstraction</code>), puis exécuter via <code>trade_market_order</code>, <code>trade_limit_order</code>, <code>trade_scale_orders</code> ou <code>trade_twap_order</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <h2>5. Catalogue des 64 outils MCP</h2>
+      <table>
+        <thead>
+          <tr><th>Module</th><th>Nb</th><th>Outils</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Wallet & Session</strong></td><td>9</td><td><code>wallet_status</code>, <code>wallet_set_network</code>, <code>wallet_connect_readonly</code>, <code>wallet_connect_private_key</code>, <code>wallet_generate_agent</code>, <code>wallet_approve_agent</code>, <code>wallet_list_agents</code>, <code>wallet_set_vault</code>, <code>wallet_disconnect</code></td></tr>
+          <tr><td><strong>Market Data</strong></td><td>10</td><td><code>market_meta</code>, <code>market_spot_meta</code>, <code>market_all_mids</code>, <code>market_l2_book</code>, <code>market_candles</code>, <code>market_recent_trades</code>, <code>market_funding_history</code>, <code>market_predicted_fundings</code>, <code>market_perp_dexs</code>, <code>market_resolve_asset</code></td></tr>
+          <tr><td><strong>Compte & Unifié</strong></td><td>12</td><td><code>account_summary</code>, <code>account_positions</code>, <code>account_open_orders</code>, <code>account_order_status</code>, <code>account_fills</code>, <code>account_funding_payments</code>, <code>account_portfolio_history</code>, <code>account_fees</code>, <code>account_rate_limit</code>, <code>account_ledger_updates</code>, <code>account_twap_history</code>, <code>account_sub_accounts</code></td></tr>
+          <tr><td><strong>Trading</strong></td><td>14</td><td><code>trade_market_order</code>, <code>trade_limit_order</code>, <code>trade_trigger_order</code>, <code>trade_scale_orders</code>, <code>trade_modify_order</code>, <code>trade_cancel_order</code>, <code>trade_cancel_by_cloid</code>, <code>trade_cancel_all_orders</code>, <code>trade_schedule_cancel</code>, <code>trade_update_leverage</code>, <code>trade_update_isolated_margin</code>, <code>trade_twap_order</code>, <code>trade_twap_cancel</code>, <code>trade_close_position</code></td></tr>
+          <tr><td><strong>Transferts & Sous-comptes</strong></td><td>9</td><td><code>transfer_usd_class</code>, <code>transfer_usd_send</code>, <code>transfer_spot_send</code>, <code>transfer_withdraw</code>, <code>sub_account_create</code>, <code>sub_account_transfer</code>, <code>sub_account_spot_transfer</code>, <code>account_set_abstraction</code>, <code>builder_approve_fee</code></td></tr>
+          <tr><td><strong>Vaults, Staking & Raw</strong></td><td>10</td><td><code>vault_list</code>, <code>vault_details</code>, <code>vault_user_equities</code>, <code>vault_transfer</code>, <code>staking_summary</code>, <code>staking_delegations</code>, <code>staking_rewards</code>, <code>staking_delegate</code>, <code>leaderboard_get</code>, <code>hyperliquid_raw_info</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      <span>hyperliquid-mcp · MIT OR Apache-2.0 · DeamonDev888</span>
+      <span><a href="llms.txt">llms.txt</a> · <a href="https://github.com/DeamonDev888/hyperliquid-mcp">GitHub</a> · <a href="https://crates.io/crates/hyperliquid-mcp">crates.io</a></span>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.tabs').forEach((bar) => {
+      const group = bar.dataset.group;
+      bar.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          bar.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          document.querySelectorAll(`.tab-panel[data-group="${group}"]`).forEach((p) => {
+            p.classList.toggle('active', p.dataset.tab === target);
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

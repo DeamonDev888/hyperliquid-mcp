@@ -1,0 +1,31 @@
+[package]
+name = "hyperliquid-mcp"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Serveur MCP Rust complet pour Hyperliquid (LiteMCP + MCP Control) : gestion wallet/Agent Wallet, Perps, Spot, TWAP, Scale, Compte Unifié, Vaults, Staking, Sous-comptes et Transferts."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/DeamonDev888/hyperliquid-mcp"
+homepage = "https://deamondev888.github.io/hyperliquid-mcp/"
+documentation = "https://deamondev888.github.io/hyperliquid-mcp/"
+readme = "README.md"
+keywords = ["hyperliquid", "mcp", "trading", "defi", "litemcp"]
+categories = ["api-bindings", "command-line-utilities", "web-programming::http-server"]
+exclude = [".github", "docs"]
+
+[dependencies]
+litemcp = "0.12.7"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "3", default-features = false, features = ["rustls", "json"] }
+k256 = { version = "0.13", features = ["ecdsa"] }
+tiny-keccak = { version = "2", features = ["keccak"] }
+rmp-serde = "1"
+hex = "0.4"
+getrandom = "0.4"
+zeroize = { version = "1", features = ["derive"] }
+
+[profile.release]
+strip = true
+lto = "fat"
+codegen-units = 1
