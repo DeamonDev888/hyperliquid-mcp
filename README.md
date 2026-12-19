@@ -3,6 +3,7 @@
 [![Crates.io](https://img.shields.io/crates/v/litemcp-hyperliquid.svg)](https://crates.io/crates/litemcp-hyperliquid)
 [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#licence)
 [![GitHub Pages](https://img.shields.io/badge/docs-GitHub%20Pages-00d4aa.svg)](https://deamondev888.github.io/hyperliquid-mcp/)
+[![Agent Skill](https://img.shields.io/badge/agent-skill.md-50e3c2.svg)](https://deamondev888.github.io/hyperliquid-mcp/skill.md)
 
 **Serveur MCP Rust complet, ultra-léger et universel pour [Hyperliquid](https://app.hyperliquid.xyz/)** — propulsé par **[LiteMCP](https://github.com/DeamonDev888/litemcp)** et nativement visible dans **[MCP Control](https://github.com/DeamonDev888/mcp-control)**.
 
@@ -10,7 +11,8 @@
 - **Zéro runtime async, zéro `unsafe`** : transport HTTP Streamable stateless (`POST /mcp`), signature **EIP-712 + MessagePack** native en Rust (`k256` + `tiny-keccak` + `rmp-serde`), effacement mémoire des clés (`zeroize`).
 - **100 % compatible avec tous vos scripts, bots et agents de trading existants** en **Python**, **TypeScript/Node.js**, **Rust**, Go, C#, cURL ou tout assistant IA (Claude, Cursor, Hermes, Swarm Control).
 
-🌐 **Guide interactif & skill pour agents IA** : **<https://deamondev888.github.io/hyperliquid-mcp/>** (et `/skill.md`)
+🌐 **Guide Web Multi-OS** : **<https://deamondev888.github.io/hyperliquid-mcp/>**  
+🤖 **Skill direct pour agents IA (`skill.md`)** : **<https://deamondev888.github.io/hyperliquid-mcp/skill.md>** (prêt à charger dans un agent ou un essaim Swarm Control pour installer et exécuter le serveur sur Windows, macOS ou Linux)
 
 ---
 
