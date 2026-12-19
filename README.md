@@ -10,7 +10,7 @@
 - **Zéro runtime async, zéro `unsafe`** : transport HTTP Streamable stateless (`POST /mcp`), signature **EIP-712 + MessagePack** native en Rust (`k256` + `tiny-keccak` + `rmp-serde`), effacement mémoire des clés (`zeroize`).
 - **100 % compatible avec tous vos scripts, bots et agents de trading existants** en **Python**, **TypeScript/Node.js**, **Rust**, Go, C#, cURL ou tout assistant IA (Claude, Cursor, Hermes, Swarm Control).
 
-🌐 **Guide interactif & machine-readable pour agents IA** : **<https://deamondev888.github.io/hyperliquid-mcp/>** (et `/llms.txt`)
+🌐 **Guide interactif & skill pour agents IA** : **<https://deamondev888.github.io/hyperliquid-mcp/>** (et `/skill.md`)
 
 ---
 
