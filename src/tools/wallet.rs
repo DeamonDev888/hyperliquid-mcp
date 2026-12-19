@@ -3,8 +3,8 @@
 use crate::client::HyperliquidClient;
 use crate::config::{AppState, Network};
 use crate::signing::{
-    USER_SIGNED_CHAIN_ID_HEX, address_from_key, format_address, generate_random_key,
-    parse_address, sign_approve_agent,
+    USER_SIGNED_CHAIN_ID_HEX, address_from_key, format_address, generate_random_key, parse_address,
+    sign_approve_agent,
 };
 use litemcp::prelude::*;
 use serde_json::{Value, json};

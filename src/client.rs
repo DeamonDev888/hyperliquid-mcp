@@ -1,6 +1,5 @@
 //! Client HTTP synchrone Hyperliquid (`/info`, `/exchange`, `stats-data`)
-//! + structures wire canoniques (ordre des champs MessagePack garanti)
-//! + résolution des actifs (Perps / Spot) et formatage prix/taille.
+//! et résolution des actifs (Perps / Spot).
 
 use crate::config::{AppState, Network};
 use crate::signing::{SignatureWire, format_address, sign_l1_action};
@@ -57,7 +56,11 @@ impl HyperliquidClient {
 
     /// Appelle `GET https://stats-data.hyperliquid.xyz/<Mainnet|Testnet>/<path>`.
     pub fn stats_get(&self, network: Network, path: &str) -> Result<Value, ToolError> {
-        let url = format!("{}/{}", network.stats_base_url(), path.trim_start_matches('/'));
+        let url = format!(
+            "{}/{}",
+            network.stats_base_url(),
+            path.trim_start_matches('/')
+        );
         let mut resp = self.agent.get(&url).call().map_err(|e| {
             ToolError::upstream(format!("Hyperliquid stats request failed ({url}): {e}"))
         })?;
@@ -105,8 +108,9 @@ impl HyperliquidClient {
                 "Hyperliquid HTTP {status}: {body}"
             )));
         }
-        serde_json::from_str(&body)
-            .map_err(|e| ToolError::upstream(format!("Invalid JSON from Hyperliquid: {e} ({body})")))
+        serde_json::from_str(&body).map_err(|e| {
+            ToolError::upstream(format!("Invalid JSON from Hyperliquid: {e} ({body})"))
+        })
     }
 
     /// Signe et envoie une action L1 avec le signer de trading actif (Agent prioritaire, sinon Master).
@@ -117,9 +121,7 @@ impl HyperliquidClient {
         vault_override: Option<&str>,
         expires_after: Option<u64>,
     ) -> Result<Value, ToolError> {
-        let key = state
-            .trading_signer()
-            .map_err(ToolError::invalid_input)?;
+        let key = state.trading_signer().map_err(ToolError::invalid_input)?;
         self.send_l1_with_key(state, &key, action, vault_override, expires_after)
     }
 
@@ -130,9 +132,7 @@ impl HyperliquidClient {
         action: &T,
         vault_override: Option<&str>,
     ) -> Result<Value, ToolError> {
-        let key = state
-            .master_signer()
-            .map_err(ToolError::invalid_input)?;
+        let key = state.master_signer().map_err(ToolError::invalid_input)?;
         self.send_l1_with_key(state, &key, action, vault_override, None)
     }
 
@@ -245,9 +245,9 @@ impl HyperliquidClient {
         if raw.contains('/') || raw.starts_with('@') {
             let sm = self.info(network, json!({ "type": "spotMeta" }))?;
             let tokens = sm["tokens"].as_array();
-            let universe = sm["universe"].as_array().ok_or_else(|| {
-                ToolError::upstream("Missing 'universe' in spotMeta response")
-            })?;
+            let universe = sm["universe"]
+                .as_array()
+                .ok_or_else(|| ToolError::upstream("Missing 'universe' in spotMeta response"))?;
             let upper = raw.to_ascii_uppercase();
             for pair in universe {
                 let pair_name = pair["name"].as_str().unwrap_or("");
@@ -330,262 +330,5 @@ impl HyperliquidClient {
         px_str
             .parse::<f64>()
             .map_err(|e| ToolError::upstream(format!("Invalid mid price '{px_str}': {e}")))
-    }
-}
-
-/// Normalise une chaîne décimale (retire les zéros inutiles après la virgule, exigé par Hyperliquid).
-pub fn normalize_decimal(raw: &str) -> Result<String, ToolError> {
-    let trimmed = raw.trim();
-    let val: f64 = trimmed
-        .parse()
-        .map_err(|_| ToolError::invalid_input(format!("Invalid decimal number '{raw}'")))?;
-    if !val.is_finite() || val < 0.0 {
-        return Err(ToolError::invalid_input(format!(
-            "Number must be finite and non-negative, got '{raw}'"
-        )));
-    }
-    Ok(strip_trailing_zeros(trimmed))
-}
-
-/// Retire les zéros finaux d'une chaîne décimale (`"50000.00"` → `"50000"`, `"0.100"` → `"0.1"`).
-#[must_use]
-pub fn strip_trailing_zeros(s: &str) -> String {
-    if !s.contains('.') {
-        return s.to_string();
-    }
-    let trimmed = s.trim_end_matches('0').trim_end_matches('.');
-    if trimmed.is_empty() || trimmed == "-0" {
-        "0".to_string()
-    } else {
-        trimmed.to_string()
-    }
-}
-
-/// Formate un prix conformément aux règles de tick Hyperliquid :
-/// au plus 5 chiffres significatifs et au plus `(8 si spot sinon 6) - sz_decimals` décimales.
-#[must_use]
-pub fn format_price(px: f64, sz_decimals: u32, is_spot: bool) -> String {
-    if px <= 0.0 || !px.is_finite() {
-        return "0".to_string();
-    }
-    let max_dec = (if is_spot { 8u32 } else { 6u32 }).saturating_sub(sz_decimals) as usize;
-    // Arrondi à 5 chiffres significatifs
-    let magnitude = px.abs().log10().floor() as i32;
-    let sig_decimals = (4 - magnitude).max(0) as usize;
-    let decimals = sig_decimals.min(max_dec);
-    let formatted = format!("{px:.decimals$}");
-    strip_trailing_zeros(&formatted)
-}
-
-/// Formate une taille selon `sz_decimals` et retire les zéros finaux.
-#[must_use]
-pub fn format_size(sz: f64, sz_decimals: u32) -> String {
-    if sz <= 0.0 || !sz.is_finite() {
-        return "0".to_string();
-    }
-    let formatted = format!("{sz:.prec$}", prec = sz_decimals as usize);
-    strip_trailing_zeros(&formatted)
-}
-
-// ============================================================================
-// Structures Wire L1 canoniques (l'ordre des champs est critique pour msgpack)
-// ============================================================================
-
-#[derive(Debug, Clone, Serialize)]
-pub struct LimitOrderType {
-    pub tif: String,
-}
-
-#[derive(Debug, Clone, Serialize)]
-pub struct TriggerOrderType {
-    #[serde(rename = "isMarket")]
-    pub is_market: bool,
-    #[serde(rename = "triggerPx")]
-    pub trigger_px: String,
-    pub tpsl: String,
-}
-
-#[derive(Debug, Clone, Serialize)]
-#[serde(untagged)]
-pub enum OrderTypeWire {
-    Limit { limit: LimitOrderType },
-    Trigger { trigger: TriggerOrderType },
-}
-
-#[derive(Debug, Clone, Serialize)]
-pub struct OrderWire {
-    pub a: u32,
-    pub b: bool,
-    pub p: String,
-    pub s: String,
-    pub r: bool,
-    pub t: OrderTypeWire,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub c: Option<String>,
-}
-
-#[derive(Debug, Clone, Serialize)]
-pub struct BuilderFeeWire {
-    pub b: String,
-    pub f: u32,
-}
-
-#[derive(Debug, Clone, Serialize)]
-pub struct OrderAction {
-    #[serde(rename = "type")]
-    pub kind: &'static str,
-    pub orders: Vec<OrderWire>,
-    pub grouping: String,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub builder: Option<BuilderFeeWire>,
-}
-
-#[derive(Debug, Clone, Serialize)]
-pub struct CancelWire {
-    pub a: u32,
-    pub o: u64,
-}
-
-#[derive(Debug, Clone, Serialize)]
-pub struct CancelAction {
-    #[serde(rename = "type")]
-    pub kind: &'static str,
-    pub cancels: Vec<CancelWire>,
-}
-
-#[derive(Debug, Clone, Serialize)]
-pub struct CancelByCloidWire {
-    pub asset: u32,
-    pub cloid: String,
-}
-
-#[derive(Debug, Clone, Serialize)]
-pub struct CancelByCloidAction {
-    #[serde(rename = "type")]
-    pub kind: &'static str,
-    pub cancels: Vec<CancelByCloidWire>,
-}
-
-#[derive(Debug, Clone, Serialize)]
-#[serde(untagged)]
-pub enum OidOrCloid {
-    Oid(u64),
-    Cloid(String),
-}
-
-#[derive(Debug, Clone, Serialize)]
-pub struct ModifyAction {
-    #[serde(rename = "type")]
-    pub kind: &'static str,
-    pub oid: OidOrCloid,
-    pub order: OrderWire,
-}
-
-#[derive(Debug, Clone, Serialize)]
-pub struct UpdateLeverageAction {
-    #[serde(rename = "type")]
-    pub kind: &'static str,
-    pub asset: u32,
-    #[serde(rename = "isCross")]
-    pub is_cross: bool,
-    pub leverage: u32,
-}
-
-#[derive(Debug, Clone, Serialize)]
-pub struct UpdateIsolatedMarginAction {
-    #[serde(rename = "type")]
-    pub kind: &'static str,
-    pub asset: u32,
-    #[serde(rename = "isBuy")]
-    pub is_buy: bool,
-    pub ntli: i64,
-}
-
-#[derive(Debug, Clone, Serialize)]
-pub struct TwapWire {
-    pub a: u32,
-    pub b: bool,
-    pub s: String,
-    pub r: bool,
-    pub m: u64,
-    pub t: bool,
-}
-
-#[derive(Debug, Clone, Serialize)]
-pub struct TwapOrderAction {
-    #[serde(rename = "type")]
-    pub kind: &'static str,
-    pub twap: TwapWire,
-}
-
-#[derive(Debug, Clone, Serialize)]
-pub struct TwapCancelAction {
-    #[serde(rename = "type")]
-    pub kind: &'static str,
-    pub a: u32,
-    pub t: u64,
-}
-
-#[derive(Debug, Clone, Serialize)]
-pub struct ScheduleCancelAction {
-    #[serde(rename = "type")]
-    pub kind: &'static str,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub time: Option<u64>,
-}
-
-#[derive(Debug, Clone, Serialize)]
-pub struct VaultTransferAction {
-    #[serde(rename = "type")]
-    pub kind: &'static str,
-    #[serde(rename = "vaultAddress")]
-    pub vault_address: String,
-    #[serde(rename = "isDeposit")]
-    pub is_deposit: bool,
-    pub usd: u64,
-}
-
-#[derive(Debug, Clone, Serialize)]
-pub struct CreateSubAccountAction {
-    #[serde(rename = "type")]
-    pub kind: &'static str,
-    pub name: String,
-}
-
-#[derive(Debug, Clone, Serialize)]
-pub struct SubAccountTransferAction {
-    #[serde(rename = "type")]
-    pub kind: &'static str,
-    #[serde(rename = "subAccountUser")]
-    pub sub_account_user: String,
-    #[serde(rename = "isDeposit")]
-    pub is_deposit: bool,
-    pub usd: u64,
-}
-
-#[derive(Debug, Clone, Serialize)]
-pub struct SubAccountSpotTransferAction {
-    #[serde(rename = "type")]
-    pub kind: &'static str,
-    #[serde(rename = "subAccountUser")]
-    pub sub_account_user: String,
-    #[serde(rename = "isDeposit")]
-    pub is_deposit: bool,
-    pub token: String,
-    pub amount: String,
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn decimal_formatting_strips_trailing_zeros() {
-        assert_eq!(strip_trailing_zeros("50000.00"), "50000");
-        assert_eq!(strip_trailing_zeros("0.1000"), "0.1");
-        assert_eq!(strip_trailing_zeros("47234"), "47234");
-        assert_eq!(format_price(47234.5678, 5, false), "47235");
-        assert_eq!(format_price(12.34567, 2, false), "12.346");
-        assert_eq!(format_size(0.123456, 4), "0.1235");
     }
 }

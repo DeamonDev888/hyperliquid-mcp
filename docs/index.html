@@ -341,7 +341,7 @@ use serde_json::json;
 
 let client = Client::new("http://127.0.0.1:23080/mcp");
 let res = client.call_tool("market_all_mids", json!({ "coins": ["BTC", "ETH"] }))?;
-println!("{}", extract_tool_payload(&amp;res)?);</code></pre>
+println!("{res}");</code></pre>
       </div>
     </section>
 

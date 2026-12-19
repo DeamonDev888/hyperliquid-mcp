@@ -1,4 +1,4 @@
-name: CI
+name: CI (Format · Lint · Test · Regression · Package)
 
 on:
   push:
@@ -10,8 +10,23 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
-  check:
-    name: Test & Clippy (${{ matrix.os }})
+  fmt-and-lint:
+    name: Format & Clippy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Check formatting (rustfmt)
+        run: cargo fmt --all -- --check
+      - name: Lint (clippy -D warnings)
+        run: cargo clippy --all-targets -- -D warnings
+
+  test-matrix:
+    name: Compile & Tests (${{ matrix.os }})
+    needs: fmt-and-lint
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -20,10 +35,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: clippy, rustfmt
       - uses: Swatinem/rust-cache@v2
-      - name: Run unit tests
-        run: cargo test
-      - name: Run clippy
-        run: cargo clippy --all-targets -- -D warnings
+      - name: Run library unit tests
+        run: cargo test --lib
+      - name: Run module unit tests
+        run: cargo test --test unit_modules
+      - name: Run MCP anti-regression tests
+        run: cargo test --test regression_mcp
+      - name: Compile release binary
+        run: cargo build --release
+
+  package-check:
+    name: Crate Package Verification
+    needs: fmt-and-lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Verify crates.io package
+        run: cargo package --no-verify

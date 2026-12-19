@@ -1,19 +1,11 @@
 #![forbid(unsafe_code)]
-//! Serveur MCP Rust complet pour Hyperliquid basé sur `litemcp`.
-//!
-//! Annoncé nativement dans MCP Control (`.announce()` + `.anti_zombie()`),
-//! port automatique dans la tranche LiteMCP `23080..=23099` (ou `--port` / `--bind`).
+//! Point d'entrée CLI du binaire `hyperliquid-mcp`.
 
-mod client;
-mod config;
-mod signing;
-mod tools;
-
-use crate::client::HyperliquidClient;
-use crate::config::AppState;
-use litemcp::prelude::*;
+use litemcp::prelude::VERSION;
+use litemcp_hyperliquid::build_server;
+use litemcp_hyperliquid::client::HyperliquidClient;
+use litemcp_hyperliquid::config::AppState;
 use std::sync::Arc;
-use std::time::Duration;
 
 struct CliOptions {
     bind: Option<String>,
@@ -76,26 +68,7 @@ fn main() -> std::io::Result<()> {
     let state = Arc::new(AppState::from_env(opts.testnet));
     let client = Arc::new(HyperliquidClient::new());
 
-    let mut builder = ServerBuilder::new("hyperliquid", env!("CARGO_PKG_VERSION"))
-        .anti_zombie()
-        .tool_timeout(Duration::from_secs(30))
-        .legacy(opts.legacy)
-        .on_call(|event| {
-            eprintln!(
-                "[hyperliquid-mcp] {} {} -> {:?} ({:?})",
-                event.method,
-                event.name.unwrap_or("-"),
-                event.status,
-                event.duration
-            );
-        });
-
-    if opts.announce {
-        builder = builder.announce();
-    }
-
-    builder = tools::register_all(builder, state.clone(), client);
-
+    let builder = build_server(state.clone(), client, opts.legacy, opts.announce);
     let bound = match opts.bind {
         Some(ref addr) => builder.bind(addr)?,
         None => builder.bind_default()?,

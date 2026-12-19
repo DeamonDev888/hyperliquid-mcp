@@ -241,21 +241,21 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     // 1. Vérifier le statut du wallet
     let status = client.call_tool("wallet_status", json!({}))?;
-    println!("Wallet: {}", extract_tool_payload(&status)?);
+    println!("Wallet: {status}");
 
     // 2. Régler le levier 10x Cross sur BTC
     let lev = client.call_tool(
         "trade_update_leverage",
         json!({ "coin": "BTC", "leverage": 10, "is_cross": true }),
     )?;
-    println!("Levier: {}", extract_tool_payload(&lev)?);
+    println!("Levier: {lev}");
 
     // 3. Lancer un TWAP de 0.5 BTC sur 60 minutes
     let twap = client.call_tool(
         "trade_twap_order",
         json!({ "coin": "BTC", "is_buy": true, "size": "0.5", "minutes": 60, "randomize": true }),
     )?;
-    println!("TWAP: {}", extract_tool_payload(&twap)?);
+    println!("TWAP: {twap}");
     Ok(())
 }
 ```

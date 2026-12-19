@@ -104,6 +104,22 @@ pub struct AppState {
 }
 
 impl AppState {
+    /// Initialise un état vierge (sans lire les variables d'environnement — idéal pour les tests).
+    #[must_use]
+    pub fn new(network: Network) -> Self {
+        Self {
+            wallet: RwLock::new(WalletState {
+                network,
+                account_address: None,
+                master_key_hex: None,
+                agent_key_hex: None,
+                agent_address: None,
+                vault_address: None,
+            }),
+            last_nonce: AtomicU64::new(0),
+        }
+    }
+
     /// Initialise l'état depuis les variables d'environnement éventuelles.
     pub fn from_env(default_testnet: bool) -> Self {
         let network = std::env::var("HYPERLIQUID_NETWORK")

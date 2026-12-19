@@ -1,13 +1,14 @@
 //! Outils MCP de trading complet : Market, Limit, Trigger (TP/SL), Scale, TWAP,
 //! Modify, Cancel, Cancel All, Schedule Cancel (Dead Man's Switch), Levier, Marge isolée et Close Position.
 
-use crate::client::{
-    CancelAction, CancelByCloidAction, CancelByCloidWire, CancelWire, HyperliquidClient,
-    LimitOrderType, ModifyAction, OidOrCloid, OrderAction, OrderTypeWire, OrderWire,
-    ScheduleCancelAction, TriggerOrderType, TwapCancelAction, TwapOrderAction, TwapWire,
-    UpdateIsolatedMarginAction, UpdateLeverageAction, format_price, format_size, normalize_decimal,
-};
+use crate::client::HyperliquidClient;
 use crate::config::AppState;
+use crate::format::{format_price, format_size, normalize_decimal};
+use crate::wire::{
+    CancelAction, CancelByCloidAction, CancelByCloidWire, CancelWire, LimitOrderType, ModifyAction,
+    OidOrCloid, OrderAction, OrderTypeWire, OrderWire, ScheduleCancelAction, TriggerOrderType,
+    TwapCancelAction, TwapOrderAction, TwapWire, UpdateIsolatedMarginAction, UpdateLeverageAction,
+};
 use litemcp::prelude::*;
 use serde_json::{Value, json};
 use std::sync::Arc;

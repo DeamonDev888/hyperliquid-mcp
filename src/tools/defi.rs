@@ -1,8 +1,11 @@
 //! Outils MCP DeFi : Coffres (Vaults), Staking HYPE, Leaderboard et requête brute `/info`.
 
-use crate::client::{HyperliquidClient, VaultTransferAction};
+use crate::client::HyperliquidClient;
 use crate::config::AppState;
-use crate::signing::{USER_SIGNED_CHAIN_ID_HEX, format_address, parse_address, sign_token_delegate};
+use crate::signing::{
+    USER_SIGNED_CHAIN_ID_HEX, format_address, parse_address, sign_token_delegate,
+};
+use crate::wire::VaultTransferAction;
 use litemcp::prelude::*;
 use serde_json::{Value, json};
 use std::sync::Arc;

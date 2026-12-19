@@ -1,16 +1,15 @@
 //! Outils MCP de transferts, retraits bridge Arbitrum, sous-comptes, mode Compte Unifié et Builder Codes.
 //! Toutes ces actions exigent le Master Wallet (un Agent Wallet ne peut jamais déplacer de fonds).
 
-use crate::client::{
-    CreateSubAccountAction, HyperliquidClient, SubAccountSpotTransferAction,
-    SubAccountTransferAction, normalize_decimal,
-};
+use crate::client::HyperliquidClient;
 use crate::config::AppState;
+use crate::format::normalize_decimal;
 use crate::signing::{
     USER_SIGNED_CHAIN_ID_HEX, address_bytes_from_key, format_address, parse_address,
     sign_approve_builder_fee, sign_spot_send, sign_usd_class_transfer, sign_usd_send,
     sign_user_set_abstraction, sign_withdraw3,
 };
+use crate::wire::{CreateSubAccountAction, SubAccountSpotTransferAction, SubAccountTransferAction};
 use litemcp::prelude::*;
 use serde_json::{Value, json};
 use std::sync::Arc;
