@@ -1,6 +1,6 @@
 # hyperliquid-mcp
 
-[![Crates.io](https://img.shields.io/crates/v/hyperliquid-mcp.svg)](https://crates.io/crates/hyperliquid-mcp)
+[![Crates.io](https://img.shields.io/crates/v/litemcp-hyperliquid.svg)](https://crates.io/crates/litemcp-hyperliquid)
 [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#licence)
 [![GitHub Pages](https://img.shields.io/badge/docs-GitHub%20Pages-00d4aa.svg)](https://deamondev888.github.io/hyperliquid-mcp/)
 
@@ -19,7 +19,7 @@
 ### Option 1 — Via Cargo (crates.io)
 
 ```bash
-cargo install hyperliquid-mcp
+cargo install litemcp-hyperliquid
 ```
 
 ### Option 2 — Binaires précompilés (GitHub Releases, 3 OS)

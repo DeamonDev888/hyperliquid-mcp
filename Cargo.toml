@@ -1,6 +1,6 @@
 [package]
-name = "hyperliquid-mcp"
-version = "0.1.0"
+name = "litemcp-hyperliquid"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.85"
 description = "Serveur MCP Rust complet pour Hyperliquid (LiteMCP + MCP Control) : gestion wallet/Agent Wallet, Perps, Spot, TWAP, Scale, Compte Unifié, Vaults, Staking, Sous-comptes et Transferts."
@@ -12,6 +12,10 @@ readme = "README.md"
 keywords = ["hyperliquid", "mcp", "trading", "defi", "litemcp"]
 categories = ["api-bindings", "command-line-utilities", "web-programming::http-server"]
 exclude = [".github", "docs"]
+
+[[bin]]
+name = "hyperliquid-mcp"
+path = "src/main.rs"
 
 [dependencies]
 litemcp = "0.12.7"

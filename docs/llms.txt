@@ -2,7 +2,7 @@
 
 > Machine-readable quickstart for AI agents, trading bots, and automation scripts.
 > Repository: https://github.com/DeamonDev888/hyperliquid-mcp
-> Crates.io: https://crates.io/crates/hyperliquid-mcp
+> Crates.io: https://crates.io/crates/litemcp-hyperliquid
 > Releases: https://github.com/DeamonDev888/hyperliquid-mcp/releases/latest
 > Transport: Streamable HTTP stateless JSON-RPC (`POST http://127.0.0.1:<port>/mcp`)
 > Default port range: 23080..=23099 (auto-announced to MCP Control in `%TEMP%/litemcp-registry/hyperliquid.json`)
@@ -17,7 +17,7 @@ Invoke-WebRequest -Uri "https://github.com/DeamonDev888/hyperliquid-mcp/releases
 .\hyperliquid-mcp.exe
 
 # Option B: Cargo
-cargo install hyperliquid-mcp
+cargo install litemcp-hyperliquid
 hyperliquid-mcp
 ```
 
@@ -31,7 +31,7 @@ chmod +x hyperliquid-mcp
 # For Intel macOS, use hyperliquid-mcp-macos-x86_64 instead.
 
 # Option B: Cargo
-cargo install hyperliquid-mcp
+cargo install litemcp-hyperliquid
 hyperliquid-mcp
 ```
 
@@ -43,7 +43,7 @@ chmod +x hyperliquid-mcp
 ./hyperliquid-mcp
 
 # Option B: Cargo
-cargo install hyperliquid-mcp
+cargo install litemcp-hyperliquid
 hyperliquid-mcp
 ```
 
