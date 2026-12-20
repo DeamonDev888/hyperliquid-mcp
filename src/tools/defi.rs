@@ -97,9 +97,18 @@ pub fn register(
                         .map_err(ToolError::invalid_input)?,
                 );
                 let mut req = json!({ "type": "vaultDetails", "vaultAddress": vault });
-                if let Ok(user) = s2.resolve_user_address(args.get("user").and_then(Value::as_str))
-                {
-                    req["user"] = Value::String(user);
+                match args.get("user").and_then(Value::as_str) {
+                    Some(explicit_user) => {
+                        let user = s2
+                            .resolve_user_address(Some(explicit_user))
+                            .map_err(ToolError::invalid_input)?;
+                        req["user"] = Value::String(user);
+                    }
+                    None => {
+                        if let Ok(user) = s2.resolve_user_address(None) {
+                            req["user"] = Value::String(user);
+                        }
+                    }
                 }
                 c2.info(s2.network(), req)
             },

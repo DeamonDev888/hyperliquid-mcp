@@ -9,8 +9,41 @@
 use litemcp::prelude::ToolError;
 
 /// Normalise une chaîne décimale positive/nulle et supprime les zéros finaux superflus.
+///
+/// Rejette explicitement la notation scientifique (`1e5`), les signes (`+100`, `-1`)
+/// et les caractères non numériques qui seraient refusés en HTTP 422 par Hyperliquid.
 pub fn normalize_decimal(raw: &str) -> Result<String, ToolError> {
     let trimmed = raw.trim();
+    if trimmed.is_empty() {
+        return Err(ToolError::invalid_input(format!(
+            "Invalid decimal number '{raw}'"
+        )));
+    }
+    let mut dot_count = 0usize;
+    let mut digit_count = 0usize;
+    for b in trimmed.bytes() {
+        match b {
+            b'0'..=b'9' => digit_count += 1,
+            b'.' => {
+                dot_count += 1;
+                if dot_count > 1 {
+                    return Err(ToolError::invalid_input(format!(
+                        "Invalid decimal number '{raw}'"
+                    )));
+                }
+            }
+            _ => {
+                return Err(ToolError::invalid_input(format!(
+                    "Invalid decimal number '{raw}': only non-negative plain decimals (digits and optional '.') are allowed"
+                )));
+            }
+        }
+    }
+    if digit_count == 0 {
+        return Err(ToolError::invalid_input(format!(
+            "Invalid decimal number '{raw}'"
+        )));
+    }
     let val: f64 = trimmed
         .parse()
         .map_err(|_| ToolError::invalid_input(format!("Invalid decimal number '{raw}'")))?;
@@ -19,7 +52,17 @@ pub fn normalize_decimal(raw: &str) -> Result<String, ToolError> {
             "Number must be finite and non-negative, got '{raw}'"
         )));
     }
-    Ok(strip_trailing_zeros(trimmed))
+    let (int_part, frac_part) = match trimmed.split_once('.') {
+        Some((i, f)) => (i, Some(f)),
+        None => (trimmed, None),
+    };
+    let int_clean = int_part.trim_start_matches('0');
+    let int_norm = if int_clean.is_empty() { "0" } else { int_clean };
+    let combined = match frac_part {
+        Some(f) => format!("{int_norm}.{f}"),
+        None => int_norm.to_string(),
+    };
+    Ok(strip_trailing_zeros(&combined))
 }
 
 /// Retire les zéros finaux d'une chaîne décimale (`"50000.00"` → `"50000"`, `"0.100"` → `"0.1"`).

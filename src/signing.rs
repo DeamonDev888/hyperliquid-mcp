@@ -11,6 +11,7 @@
 use k256::ecdsa::{SigningKey, VerifyingKey};
 use serde::Serialize;
 use tiny_keccak::{Hasher, Keccak};
+use zeroize::Zeroizing;
 
 /// Chain ID standard pour les signatures EIP-712 user-signed Hyperliquid (`0x66eee`).
 pub const USER_SIGNED_CHAIN_ID: u64 = 421_614;
@@ -57,10 +58,10 @@ pub fn signing_key_from_hex(hex_key: &str) -> Result<SigningKey, String> {
 /// Génère une nouvelle clé privée secp256k1 via le CSPRNG du système d'exploitation.
 pub fn generate_random_key() -> Result<(SigningKey, String), String> {
     for _ in 0..8 {
-        let mut bytes = [0u8; 32];
-        getrandom::fill(&mut bytes).map_err(|e| format!("OS CSPRNG error: {e}"))?;
-        if let Ok(key) = SigningKey::from_slice(&bytes) {
-            let hex_str = format!("0x{}", hex::encode(bytes));
+        let mut bytes = Zeroizing::new([0u8; 32]);
+        getrandom::fill(bytes.as_mut()).map_err(|e| format!("OS CSPRNG error: {e}"))?;
+        if let Ok(key) = SigningKey::from_slice(bytes.as_ref()) {
+            let hex_str = format!("0x{}", hex::encode(bytes.as_ref()));
             return Ok((key, hex_str));
         }
     }

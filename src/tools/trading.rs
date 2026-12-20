@@ -4,6 +4,7 @@
 use crate::client::HyperliquidClient;
 use crate::config::AppState;
 use crate::format::{format_price, format_size, normalize_decimal};
+use crate::signing::format_address;
 use crate::wire::{
     CancelAction, CancelByCloidAction, CancelByCloidWire, CancelWire, LimitOrderType, ModifyAction,
     OidOrCloid, OrderAction, OrderTypeWire, OrderWire, ScheduleCancelAction, TriggerOrderType,
@@ -332,6 +333,14 @@ pub fn register(
                     let sz = total_size * (*w / weight_sum);
                     let px_str = format_price(px, asset.sz_decimals, asset.is_spot);
                     let sz_str = format_size(sz, asset.sz_decimals);
+                    if sz_str == "0" {
+                        return Err(ToolError::invalid_input(format!(
+                            "Order #{} size rounded to 0 for {} (sz_decimals={}): increase total_size or reduce num_orders",
+                            i + 1,
+                            asset.coin,
+                            asset.sz_decimals
+                        )));
+                    }
                     preview.push(json!({ "price": px_str, "size": sz_str }));
                     orders.push(OrderWire {
                         a: asset.asset_id,
@@ -486,18 +495,25 @@ pub fn register(
             move |args| {
                 let coin_filter = args.get("coin").and_then(Value::as_str);
                 let vault = args.get("vault_address").and_then(Value::as_str);
-                let user = match vault {
-                    Some(v) if !v.is_empty() => v.to_string(),
-                    _ => s8.resolve_user_address(None).map_err(ToolError::invalid_input)?,
+                let vault_bytes = s8
+                    .resolve_vault_bytes(vault)
+                    .map_err(ToolError::invalid_input)?;
+                let user = match vault_bytes {
+                    Some(vb) => format_address(&vb),
+                    None => s8.resolve_user_address(None).map_err(ToolError::invalid_input)?,
                 };
                 let net = s8.network();
+                let resolved_filter = match coin_filter {
+                    Some(f) => Some(c8.resolve_asset(net, f)?.coin),
+                    None => None,
+                };
                 let open = c8.info(net, json!({ "type": "openOrders", "user": user }))?;
                 let arr = open.as_array().cloned().unwrap_or_default();
 
                 let mut cancels = Vec::new();
                 for ord in arr {
                     let c_name = ord["coin"].as_str().unwrap_or("");
-                    if let Some(f) = coin_filter {
+                    if let Some(ref f) = resolved_filter {
                         if !c_name.eq_ignore_ascii_case(f) {
                             continue;
                         }
@@ -700,9 +716,18 @@ pub fn register(
 
                 let net = s14.network();
                 let asset = c14.resolve_asset(net, coin)?;
-                let user = match vault {
-                    Some(v) if !v.is_empty() => v.to_string(),
-                    _ => s14.resolve_user_address(None).map_err(ToolError::invalid_input)?,
+                if asset.is_spot {
+                    return Err(ToolError::invalid_input(format!(
+                        "trade_close_position only supports perpetual positions, got spot asset '{}'",
+                        asset.coin
+                    )));
+                }
+                let vault_bytes = s14
+                    .resolve_vault_bytes(vault)
+                    .map_err(ToolError::invalid_input)?;
+                let user = match vault_bytes {
+                    Some(vb) => format_address(&vb),
+                    None => s14.resolve_user_address(None).map_err(ToolError::invalid_input)?,
                 };
                 let state_val = c14.info(net, json!({ "type": "clearinghouseState", "user": user }))?;
                 let szi = state_val["assetPositions"]
@@ -730,6 +755,12 @@ pub fn register(
 
                 let is_buy = szi < 0.0; // short -> buy to close; long -> sell to close
                 let close_sz = format_size(szi.abs() * close_pct, asset.sz_decimals);
+                if close_sz == "0" {
+                    return Err(ToolError::invalid_input(format!(
+                        "Calculated close size rounded to 0 for {} (szi={szi}, sz_decimals={})",
+                        asset.coin, asset.sz_decimals
+                    )));
+                }
                 let mid = c14.get_mid_price(net, &asset.coin)?;
                 let limit_px = if is_buy {
                     mid * (1.0 + slippage)

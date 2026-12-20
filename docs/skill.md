@@ -1,6 +1,7 @@
 # hyperliquid-mcp — Agent Execution Guide (Windows, macOS, Linux)
 
 > Machine-readable quickstart for AI agents, trading bots, and automation scripts.
+> Version: v0.2.2
 > Repository: https://github.com/DeamonDev888/hyperliquid-mcp
 > Crates.io: https://crates.io/crates/litemcp-hyperliquid
 > Releases: https://github.com/DeamonDev888/hyperliquid-mcp/releases/latest
@@ -101,6 +102,9 @@ curl -sS -X POST http://127.0.0.1:23080/mcp \
 3. For safe trading: call `wallet_connect_private_key` with `{"private_key":"0x...","role":"agent","account_address":"0x..."}` or generate a new agent via `wallet_generate_agent` + `wallet_approve_agent`.
 4. Read unified/perps/spot balances via `account_summary` (automatically handles Unified Account via `userAbstraction` + `spotClearinghouseState`).
 5. Trade via `trade_market_order`, `trade_limit_order`, `trade_trigger_order`, `trade_scale_orders`, `trade_twap_order`, `trade_update_leverage`, `trade_close_position`, `trade_cancel_all_orders`.
+   - Prices/sizes must be plain non-negative decimals (e.g. `"50000"`, `"0.01"`; scientific notation like `"1e5"` is rejected locally).
+   - `market_resolve_asset` accepts case-insensitive perp symbols/suffixes (`BTC`, `btc-usdc`, `ETH-PERP`), spot pairs (`PURR/USDC`, `@107`), and numeric asset IDs (`0`, `10000+spot_index`).
+   - Setting a vault/sub-account via `wallet_set_vault` automatically applies to both reads and L1 actions in `trade_cancel_all_orders` and `trade_close_position`.
 
 ## 5. Complete Tool List (64 Tools)
 

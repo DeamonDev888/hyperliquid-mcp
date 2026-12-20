@@ -214,9 +214,12 @@ impl HyperliquidClient {
                     });
                 }
             } else {
-                let spot_idx = (id - 10_000) as usize;
+                let spot_idx = u64::from(id - 10_000);
                 let sm = self.info(network, json!({ "type": "spotMeta" }))?;
-                if let Some(pair) = sm["universe"].as_array().and_then(|a| a.get(spot_idx)) {
+                if let Some(pair) = sm["universe"]
+                    .as_array()
+                    .and_then(|a| a.iter().find(|p| p["index"].as_u64() == Some(spot_idx)))
+                {
                     let base_tok_idx = pair["tokens"]
                         .as_array()
                         .and_then(|t| t.first())
@@ -293,12 +296,13 @@ impl HyperliquidClient {
             )));
         }
 
-        // 3. Perp coin (`BTC`, `BTC-USDC`, `BTC-PERP`, `kPEPE`)
-        let normalized = raw
+        // 3. Perp coin (`BTC`, `BTC-USDC`, `btc-usdc`, `BTC-PERP`, `kPEPE`)
+        let upper = raw.to_ascii_uppercase();
+        let normalized = upper
             .strip_suffix("-USDC")
-            .or_else(|| raw.strip_suffix("-USD"))
-            .or_else(|| raw.strip_suffix("-PERP"))
-            .unwrap_or(raw);
+            .or_else(|| upper.strip_suffix("-USD"))
+            .or_else(|| upper.strip_suffix("-PERP"))
+            .unwrap_or(&upper);
         let meta = self.info(network, json!({ "type": "meta" }))?;
         let universe = meta["universe"]
             .as_array()

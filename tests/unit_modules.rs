@@ -324,7 +324,16 @@ fn decimal_normalization_and_validation() {
     assert_eq!(normalize_decimal("50000.000").unwrap(), "50000");
     assert_eq!(normalize_decimal(" 0.12500 ").unwrap(), "0.125");
     assert_eq!(normalize_decimal("0.0").unwrap(), "0");
+    assert_eq!(normalize_decimal(".5").unwrap(), "0.5");
+    assert_eq!(normalize_decimal("00100.50").unwrap(), "100.5");
+    assert_eq!(normalize_decimal("000").unwrap(), "0");
     assert!(normalize_decimal("-1.5").is_err());
+    assert!(normalize_decimal("+100").is_err());
+    assert!(normalize_decimal("1e5").is_err());
+    assert!(normalize_decimal("1E-3").is_err());
+    assert!(normalize_decimal(".").is_err());
+    assert!(normalize_decimal("").is_err());
+    assert!(normalize_decimal("1.2.3").is_err());
     assert!(normalize_decimal("NaN").is_err());
     assert!(normalize_decimal("inf").is_err());
     assert!(normalize_decimal("abc").is_err());

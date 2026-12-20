@@ -363,3 +363,45 @@ fn regression_agent_wallet_cannot_execute_master_only_actions() {
         }
     }
 }
+
+#[test]
+fn regression_audit_edge_cases_rejected_locally() {
+    let srv = TestServer::start(false);
+    let client = srv.client();
+
+    // 1. Scientific notation in decimal inputs must fail locally as invalid_input (never HTTP 422)
+    let err = client
+        .call_tool(
+            "trade_limit_order",
+            json!({
+                "coin": "BTC",
+                "is_buy": true,
+                "price": "1e5",
+                "size": "0.01"
+            }),
+        )
+        .unwrap_err();
+    match err {
+        ClientError::ToolError { payload, .. } => {
+            assert_eq!(payload["error"]["code"], "invalid_input");
+        }
+        other => panic!("expected ToolError::invalid_input for 1e5, got {other:?}"),
+    }
+
+    // 2. Explicit invalid `user` address in vault_details must fail as invalid_input
+    let err = client
+        .call_tool(
+            "vault_details",
+            json!({
+                "vault_address": TEST_ADDR_0,
+                "user": "0xzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+            }),
+        )
+        .unwrap_err();
+    match err {
+        ClientError::ToolError { payload, .. } => {
+            assert_eq!(payload["error"]["code"], "invalid_input");
+        }
+        other => panic!("expected ToolError::invalid_input for bad user, got {other:?}"),
+    }
+}

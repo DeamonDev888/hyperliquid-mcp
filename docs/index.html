@@ -164,6 +164,7 @@
   <div class="container">
     <header>
       <div class="badges">
+        <span class="badge">v0.2.2</span>
         <span class="badge">Rust · LiteMCP 0.12.7</span>
         <span class="badge">64 Outils MCP</span>
         <span class="badge">Windows · macOS · Linux</span>
@@ -350,15 +351,15 @@ println!("{res}");</code></pre>
       <div class="grid">
         <div class="card">
           <h3>1. Découverte</h3>
-          <p>Appeler <code>wallet_status</code> puis <code>market_resolve_asset</code> pour vérifier le réseau (Mainnet/Testnet) et les décimales de taille.</p>
+          <p>Appeler <code>wallet_status</code> puis <code>market_resolve_asset</code> (Perps, suffixes <code>-USDC</code>/<code>-PERP</code> insensibles à la casse, paires Spot <code>PURR/USDC</code>, <code>@107</code> ou IDs <code>10000+index</code>) pour vérifier le réseau et les décimales.</p>
         </div>
         <div class="card">
           <h3>2. Connexion Wallet</h3>
-          <p>Utiliser <code>wallet_connect_readonly</code> (lecture), ou un <strong>Agent Wallet</strong> via <code>wallet_generate_agent</code> + <code>wallet_approve_agent</code> (trading sans droit de retrait).</p>
+          <p>Utiliser <code>wallet_connect_readonly</code> (lecture), ou un <strong>Agent Wallet</strong> via <code>wallet_generate_agent</code> + <code>wallet_approve_agent</code> (trading sans droit de retrait). Le contexte <code>wallet_set_vault</code> est propagé automatiquement aux lectures et ordres L1.</p>
         </div>
         <div class="card">
           <h3>3. Compte Unifié & Trading</h3>
-          <p>Lire <code>account_summary</code> (Perps + Spot + <code>userAbstraction</code>), puis exécuter via <code>trade_market_order</code>, <code>trade_limit_order</code>, <code>trade_scale_orders</code> ou <code>trade_twap_order</code>.</p>
+          <p>Lire <code>account_summary</code> (Perps + Spot + <code>userAbstraction</code>), puis exécuter via <code>trade_market_order</code>, <code>trade_limit_order</code>, <code>trade_scale_orders</code> ou <code>trade_twap_order</code> (validation décimale stricte locale et garde taille non-nulle).</p>
         </div>
       </div>
     </section>
@@ -381,7 +382,7 @@ println!("{res}");</code></pre>
     </section>
 
     <footer>
-      <span>hyperliquid-mcp · MIT OR Apache-2.0 · DeamonDev888</span>
+      <span>hyperliquid-mcp v0.2.2 · MIT OR Apache-2.0 · DeamonDev888</span>
       <span><a href="skill.md">skill.md</a> · <a href="https://github.com/DeamonDev888/hyperliquid-mcp">GitHub</a> · <a href="https://crates.io/crates/litemcp-hyperliquid">crates.io</a></span>
     </footer>
   </div>

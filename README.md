@@ -285,7 +285,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 2. **Agent Wallet (`wallet_generate_agent` / `wallet_connect_private_key(role="agent")`)** — *recommandé* : peut trader (ordres, annulations, levier, TWAP), **ne peut jamais retirer ni transférer vos fonds**.
 3. **Master Wallet (`wallet_connect_private_key(role="master")`)** : uniquement pour `wallet_approve_agent`, retraits bridge Arbitrum (`transfer_withdraw`), transferts, staking et vaults.
 
-Toutes les clés privées en mémoire sont encapsulées dans `zeroize::Zeroizing` et effacées à la déconnexion (`wallet_disconnect`) ou à l'arrêt du process.
+Toutes les clés privées en mémoire (y compris les buffers temporaires du CSPRNG) sont encapsulées dans `zeroize::Zeroizing` et effacées à la déconnexion (`wallet_disconnect`) ou à l'arrêt du process.
+
+---
+
+## Nouveautés v0.2.2 (Audit & durcissement E2E)
+
+- **Résolution Spot par ID numérique corrigée** : recherche exacte sur `pair.index` (`10000 + index`, ex. `10107` → `@107` / `HYPE/USDC`) et suffixes Perps insensibles à la casse (`btc-usdc`, `eth-perp`).
+- **Validation décimale stricte locale** : rejet immédiat (`invalid_input`) des notations scientifiques (`1e5`), signes (`+100`) et tailles arrondies à `"0"` sur `trade_scale_orders` / `trade_close_position`.
+- **Cohérence du contexte Vault/Sous-compte** : `trade_cancel_all_orders` et `trade_close_position` utilisent automatiquement le `vault_address` actif (`wallet_set_vault`) pour la lecture `/info` comme pour la signature L1.
+- **Validation stricte `vault_details`** : une adresse `user` explicite invalide renvoie désormais `invalid_input`.
+- **22 tests unitaires & anti-régression** + signatures L1 (MessagePack + EIP-712) et User-Signed vérifiées en direct sur Hyperliquid Testnet.
 
 ---
 
