@@ -317,6 +317,17 @@ Les perpétuels Hyperliquid offrent jusqu'à **40x de levier** selon l'actif (le
 - **Isolated (`is_cross: false`)** : marge cloisonnée à la position, ajustable à chaud via `trade_update_isolated_margin`.
 - **Configuration via MCP** : `trade_update_leverage({ "coin": "BTC", "leverage": 10, "is_cross": true })`, puis `trade_market_order` / `trade_limit_order` (`is_buy: true` pour Long, `is_buy: false` pour Short) et `trade_close_position` pour fermer.
 
+### Carnet d'ordres Niveau 2 (`market_l2_book`)
+
+Pour consulter la profondeur du marché (Order Book L2) sur n'importe quel Perp (`BTC`, `ETH`, `SOL`, `HYPE`) ou Spot (`PURR/USDC`, `@107`) :
+
+```json
+{ "coin": "BTC", "n_sig_figs": 5 }
+```
+
+- `n_sig_figs` *(optionnel, `2..=5`)* : agrégation des niveaux de prix (`5` = fin, `3` = regroupé) ; `mantissa` *(optionnel, `1..=5`)* : pas supplémentaire quand `n_sig_figs = 5`.
+- Réponse : `levels[0]` = **Bids** (acheteurs), `levels[1]` = **Asks** (vendeurs), chaque niveau contenant `px` (prix), `sz` (volume total) et `n` (nombre d'ordres).
+
 ---
 
 ## Catalogue complet des 64 outils MCP

@@ -105,6 +105,7 @@ curl -sS -X POST http://127.0.0.1:23080/mcp \
    - Prices/sizes must be plain non-negative decimals (e.g. `"50000"`, `"0.01"`; scientific notation like `"1e5"` is rejected locally).
    - `market_resolve_asset` accepts case-insensitive perp symbols/suffixes (`BTC`, `btc-usdc`, `ETH-PERP`), spot pairs (`PURR/USDC`, `@107`), and numeric asset IDs (`0`, `10000+spot_index`).
    - Setting a vault/sub-account via `wallet_set_vault` automatically applies to both reads and L1 actions in `trade_cancel_all_orders` and `trade_close_position`.
+   - Inspect Level 2 order book depth via `market_l2_book` (`{"coin":"BTC","n_sig_figs":5}`): returns `levels[0]` (Bids) and `levels[1]` (Asks), each entry with `{px, sz, n}`.
 
 ## 5. Complete Tool List (64 Tools)
 

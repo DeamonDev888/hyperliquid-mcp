@@ -396,6 +396,10 @@ println!("{res}");</code></pre>
           <h3>Mode Isolated (<code>is_cross: false</code>)</h3>
           <p>Marge strictement cloisonnée à la position, ajustable à tout moment via <code>trade_update_isolated_margin</code>.</p>
         </div>
+        <div class="card">
+          <h3>Carnet d'ordres L2 (<code>market_l2_book</code>)</h3>
+          <p>Profondeur de marché en direct (<code>levels[0]</code> = Bids, <code>levels[1]</code> = Asks, champs <code>px</code>, <code>sz</code>, <code>n</code>) avec agrégation <code>n_sig_figs</code> (2&ndash;5) et <code>mantissa</code>.</p>
+        </div>
       </div>
     </section>
 
