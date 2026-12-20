@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 230" width="900" height="230" role="img" aria-label="hyperliquid-mcp — Serveur MCP Rust pour Hyperliquid">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060c10"/>
+      <stop offset="55%" stop-color="#0b1820"/>
+      <stop offset="100%" stop-color="#071319"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="18%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#50e3c2" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#50e3c2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="85%" cy="22%" r="38%">
+      <stop offset="0%" stop-color="#17c3b2" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#17c3b2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#50e3c2"/>
+      <stop offset="100%" stop-color="#22b8cf"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#50e3c2" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#1e3442" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#50e3c2" stop-opacity="0.25"/>
+    </linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#50e3c2" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Card background -->
+  <rect x="1" y="1" width="898" height="228" rx="18" fill="url(#bg)" stroke="url(#borderGrad)" stroke-width="1.5"/>
+  <rect x="2" y="2" width="896" height="226" rx="17" fill="url(#grid)"/>
+  <rect x="2" y="2" width="896" height="226" rx="17" fill="url(#glow1)"/>
+  <rect x="2" y="2" width="896" height="226" rx="17" fill="url(#glow2)"/>
+
+  <!-- Top subtle accent line -->
+  <rect x="44" y="1" width="180" height="2.5" rx="1.25" fill="url(#accent)"/>
+
+  <!-- Left Icon Box -->
+  <g transform="translate(46, 52)">
+    <rect width="116" height="116" rx="26" fill="#0d1d26" stroke="#50e3c2" stroke-opacity="0.38" stroke-width="1.5"/>
+    <rect x="8" y="8" width="100" height="100" rx="20" fill="#071117" stroke="#50e3c2" stroke-opacity="0.16" stroke-width="1"/>
+    <!-- Hyperliquid-inspired twin-drop emblem -->
+    <path d="M 33 58 C 33 42, 46 36, 54 47 C 57 51, 59 51, 62 47 C 70 36, 83 42, 83 58 C 83 74, 70 80, 62 69 C 59 65, 57 65, 54 69 C 46 80, 33 74, 33 58 Z" fill="url(#accent)"/>
+    <circle cx="45" cy="58" r="5" fill="#071117"/>
+    <circle cx="71" cy="58" r="5" fill="#071117"/>
+  </g>
+
+  <!-- Title & Subtitle -->
+  <g transform="translate(190, 56)">
+    <text x="0" y="34" fill="#f1fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.8">hyperliquid-mcp</text>
+    <rect x="336" y="7" width="76" height="26" rx="13" fill="#50e3c2" fill-opacity="0.14" stroke="#50e3c2" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="374" y="24" text-anchor="middle" fill="#50e3c2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">v0.2.2</text>
+
+    <text x="0" y="68" fill="#9fb8c4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="16.5" font-weight="400">
+      Serveur MCP Rust ultra-léger &amp; universel pour Hyperliquid — propulsé par LiteMCP
+    </text>
+
+    <!-- Feature Pills -->
+    <g transform="translate(0, 92)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600">
+      <rect x="0" y="0" width="128" height="30" rx="8" fill="#10222c" stroke="#1f3b4a" stroke-width="1"/>
+      <circle cx="14" cy="15" r="4" fill="#50e3c2"/>
+      <text x="26" y="19" fill="#d9f4ef">64 outils MCP</text>
+
+      <rect x="140" y="0" width="152" height="30" rx="8" fill="#10222c" stroke="#1f3b4a" stroke-width="1"/>
+      <text x="216" y="19" text-anchor="middle" fill="#c9e6ef">Rust · Zéro unsafe</text>
+
+      <rect x="304" y="0" width="166" height="30" rx="8" fill="#10222c" stroke="#1f3b4a" stroke-width="1"/>
+      <text x="387" y="19" text-anchor="middle" fill="#c9e6ef">Perps 40x · Spot</text>
+
+      <rect x="482" y="0" width="174" height="30" rx="8" fill="#50e3c2" fill-opacity="0.12" stroke="#50e3c2" stroke-opacity="0.4" stroke-width="1"/>
+      <text x="569" y="19" text-anchor="middle" fill="#50e3c2">MCP Control Ready</text>
+    </g>
+  </g>
+</svg>

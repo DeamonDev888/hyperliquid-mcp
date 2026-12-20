@@ -1,9 +1,16 @@
-# hyperliquid-mcp
+<p align="center">
+  <a href="https://deamondev888.github.io/hyperliquid-mcp/">
+    <img src="docs/assets/banner.svg" alt="hyperliquid-mcp — Serveur MCP Rust pour Hyperliquid" width="100%" />
+  </a>
+</p>
 
-[![Crates.io](https://img.shields.io/crates/v/litemcp-hyperliquid.svg)](https://crates.io/crates/litemcp-hyperliquid)
-[![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#licence)
-[![GitHub Pages](https://img.shields.io/badge/docs-GitHub%20Pages-00d4aa.svg)](https://deamondev888.github.io/hyperliquid-mcp/)
-[![Agent Skill](https://img.shields.io/badge/agent-skill.md-50e3c2.svg)](https://deamondev888.github.io/hyperliquid-mcp/skill.md)
+<p align="center">
+  <a href="https://crates.io/crates/litemcp-hyperliquid"><img src="https://img.shields.io/crates/v/litemcp-hyperliquid.svg?style=flat-square&color=50e3c2" alt="Crates.io" /></a>
+  <a href="#licence"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-38bdf8?style=flat-square" alt="License" /></a>
+  <a href="https://deamondev888.github.io/hyperliquid-mcp/"><img src="https://img.shields.io/badge/docs-GitHub%20Pages-00d4aa?style=flat-square" alt="GitHub Pages" /></a>
+  <a href="https://deamondev888.github.io/hyperliquid-mcp/skill.md"><img src="https://img.shields.io/badge/agent-skill.md-50e3c2?style=flat-square" alt="Agent Skill" /></a>
+  <a href="https://github.com/DeamonDev888/mcp-control"><img src="https://img.shields.io/badge/MCP%20Control-Ready-f5b942?style=flat-square" alt="MCP Control" /></a>
+</p>
 
 **Serveur MCP Rust complet, ultra-léger et universel pour [Hyperliquid](https://app.hyperliquid.xyz/)** — propulsé par **[LiteMCP](https://github.com/DeamonDev888/litemcp)** et nativement visible dans **[MCP Control](https://github.com/DeamonDev888/mcp-control)**.
 
@@ -18,17 +25,40 @@
 
 ## Aperçu dans MCP Control
 
-**Installation en 1 clic (Catalogue MCP Control)**
+<p align="center">
+  <a href="https://github.com/DeamonDev888/mcp-control">
+    <img src="https://img.shields.io/badge/Ouvrir%20MCP%20Control-Installation%20en%201%20clic-50e3c2?style=for-the-badge" alt="Ouvrir MCP Control" />
+  </a>
+</p>
 
-![Installation Hyperliquid MCP dans le catalogue MCP Control](docs/assets/mcp-control-catalog.png)
+<p align="center">
+  <strong>Installation en 1 clic depuis le catalogue MCP Control</strong><br/><br/>
+  <a href="https://github.com/DeamonDev888/mcp-control" title="Installer Hyperliquid MCP avec MCP Control">
+    <img src="docs/assets/mcp-control-catalog.png" alt="Installation Hyperliquid MCP dans le catalogue MCP Control" />
+  </a>
+</p>
 
-**Tableau de bord MCP Control**
+<p align="center">
+  <strong>Détection automatique dans le tableau de bord MCP Control</strong><br/><br/>
+  <a href="https://github.com/DeamonDev888/mcp-control" title="Voir Hyperliquid MCP dans MCP Control">
+    <img src="docs/assets/mcp-control-panel.png" alt="Hyperliquid MCP dans le tableau de bord MCP Control" />
+  </a>
+</p>
 
-![Hyperliquid MCP dans le tableau de bord MCP Control](docs/assets/mcp-control-panel.png)
+<p align="center">
+  <strong>Serveur actif — <code>64 outils</code> · <code>2ms</code> · <code>LiteMCP</code></strong><br/><br/>
+  <a href="https://github.com/DeamonDev888/mcp-control" title="Gérer Hyperliquid MCP dans MCP Control">
+    <img src="docs/assets/mcp-control-card.png" alt="Carte serveur actif Hyperliquid MCP (v0.2.2, LiteMCP, 64 outils)" />
+  </a>
+</p>
 
-**Carte serveur actif (`64 outils · 2ms`)**
+---
 
-![Carte serveur actif Hyperliquid MCP (v0.2.2, LiteMCP, 64 outils)](docs/assets/mcp-control-card.png)
+## Architecture
+
+<p align="center">
+  <img src="docs/assets/architecture.svg" alt="Architecture hyperliquid-mcp : Clients → LiteMCP → Hyperliquid L1" width="100%" />
+</p>
 
 ---
 
@@ -111,7 +141,8 @@ Mcp-Name: market_all_mids
 
 ---
 
-### 1. Python (bot / algo / backtest / LangChain / CrewAI)
+<details>
+<summary><strong>1. Python</strong> — bot / algo / backtest / LangChain / CrewAI (0 dépendance crypto)</summary>
 
 Fonctionne avec la stdlib ou `requests` / `httpx`, 0 dépendance crypto côté Python :
 
@@ -179,9 +210,10 @@ order = hl.call("trade_limit_order", {
 print("Ordre:", order)
 ```
 
----
+</details>
 
-### 2. TypeScript / Node.js (Bun, Deno, Next.js, bots JS/TS)
+<details>
+<summary><strong>2. TypeScript / Node.js</strong> — Bun, Deno, Next.js, bots JS/TS (<code>fetch</code> natif)</summary>
 
 Zéro dépendance externe (utilise `fetch` natif) :
 
@@ -242,9 +274,10 @@ const scale = await hl.call("trade_scale_orders", {
 console.log("Scale:", scale);
 ```
 
----
+</details>
 
-### 3. Rust (moteurs HFT, stratégies natives, agents Rust)
+<details>
+<summary><strong>3. Rust</strong> — moteurs HFT, stratégies natives, agents Rust (client <code>litemcp</code>)</summary>
 
 Directement avec le client synchrone intégré de `litemcp` (zéro tokio requis) :
 
@@ -276,11 +309,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
----
+</details>
 
-### 4. Assistants IA (Claude Desktop, Claude Code, Cursor, Hermes, MCP Control)
+<details>
+<summary><strong>4. Assistants IA</strong> — Claude Desktop, Claude Code, Cursor, Hermes, MCP Control</summary>
 
-- **Via MCP Control** : lancez simplement `hyperliquid-mcp` — il apparaît automatiquement dans **Détectés / Serveurs** avec Start/Stop/Autoboot et pont hybride sécurisé.
+- **Via [MCP Control](https://github.com/DeamonDev888/mcp-control)** : lancez simplement `hyperliquid-mcp` — il apparaît automatiquement dans **Détectés / Serveurs** avec Start/Stop/Autoboot et pont hybride sécurisé.
 - **En direct (`--legacy`)** :
 
 ```json
@@ -292,6 +326,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
   }
 }
 ```
+
+</details>
 
 ---
 

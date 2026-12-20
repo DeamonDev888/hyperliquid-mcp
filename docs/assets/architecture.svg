@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 205" width="900" height="205" role="img" aria-label="Architecture hyperliquid-mcp">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070e13"/>
+      <stop offset="100%" stop-color="#0c1820"/>
+    </linearGradient>
+    <linearGradient id="coreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f252e"/>
+      <stop offset="100%" stop-color="#0b1c24"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#50e3c2"/>
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f5b942"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="898" height="203" rx="14" fill="url(#archBg)" stroke="#1d3340" stroke-width="1.2"/>
+
+  <!-- Node 1: Clients -->
+  <g transform="translate(26, 30)">
+    <rect width="218" height="145" rx="12" fill="#0e1b23" stroke="#244050" stroke-width="1.2"/>
+    <text x="16" y="28" fill="#50e3c2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="700">CLIENTS &amp; AGENTS</text>
+    <line x1="16" y1="38" x2="202" y2="38" stroke="#1e3442" stroke-width="1"/>
+    <text x="16" y="61" fill="#dcebf0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">• Python / TS / Rust</text>
+    <text x="16" y="83" fill="#dcebf0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">• Claude / Cursor</text>
+    <text x="16" y="105" fill="#dcebf0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">• Hermes / Swarm</text>
+    <text x="16" y="127" fill="#8fa8b5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">POST /mcp (stateless)</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="248" y1="102" x2="314" y2="102" stroke="#50e3c2" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text x="281" y="92" text-anchor="middle" fill="#8fa8b5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">JSON-RPC</text>
+
+  <!-- Node 2: hyperliquid-mcp Core -->
+  <g transform="translate(320, 22)">
+    <rect width="262" height="161" rx="12" fill="url(#coreGrad)" stroke="#50e3c2" stroke-opacity="0.65" stroke-width="1.5"/>
+    <text x="131" y="28" text-anchor="middle" fill="#f1fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="800">hyperliquid-mcp</text>
+    <text x="131" y="46" text-anchor="middle" fill="#50e3c2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">LiteMCP · :23080..23099 · 2ms</text>
+    <line x1="16" y1="56" x2="246" y2="56" stroke="#1f3f4a" stroke-width="1"/>
+    <text x="18" y="79" fill="#d9f4ef" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.8">✓ EIP-712 + MessagePack natif</text>
+    <text x="18" y="100" fill="#d9f4ef" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.8">✓ Zeroize clés mémoire (CSPRNG)</text>
+    <text x="18" y="121" fill="#d9f4ef" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.8">✓ 64 outils + Validation stricte</text>
+    <rect x="18" y="133" width="226" height="20" rx="6" fill="#f5b942" fill-opacity="0.12" stroke="#f5b942" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="131" y="147" text-anchor="middle" fill="#f5b942" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8">Auto-annonce MCP Control</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="586" y1="102" x2="652" y2="102" stroke="#50e3c2" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text x="619" y="92" text-anchor="middle" fill="#8fa8b5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">HTTPS L1</text>
+
+  <!-- Node 3: Hyperliquid L1 -->
+  <g transform="translate(658, 30)">
+    <rect width="216" height="145" rx="12" fill="#0e1b23" stroke="#244050" stroke-width="1.2"/>
+    <text x="16" y="28" fill="#50e3c2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="700">HYPERLIQUID L1</text>
+    <line x1="16" y1="38" x2="200" y2="38" stroke="#1e3442" stroke-width="1"/>
+    <text x="16" y="61" fill="#dcebf0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">• Perps (jusqu'à 40x)</text>
+    <text x="16" y="83" fill="#dcebf0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">• Spot &amp; HIP-3</text>
+    <text x="16" y="105" fill="#dcebf0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">• Compte Unifié / Vaults</text>
+    <text x="16" y="127" fill="#8fa8b5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">Mainnet &amp; Testnet</text>
+  </g>
+</svg>

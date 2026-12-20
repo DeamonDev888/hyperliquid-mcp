@@ -161,10 +161,26 @@
       align-items: flex-start;
       gap: 8px;
     }
+    .shot a {
+      display: inline-block;
+      border-radius: 10px;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .shot a:hover {
+      transform: translateY(-2px);
+      filter: drop-shadow(0 10px 24px rgba(80, 227, 194, 0.22));
+    }
     .shot img {
       max-width: 100%;
       height: auto;
-      border-radius: 8px;
+      border-radius: 10px;
+      display: block;
+    }
+    .arch-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 18px 0 6px;
     }
     .shot figcaption {
       color: var(--muted);
@@ -212,22 +228,29 @@
     <section id="preview">
       <h2>Aperçu dans MCP Control</h2>
       <p>
-        <code>hyperliquid-mcp</code> s'installe en un clic depuis le catalogue <strong>MCP Control</strong> (avec configuration guidée des 5 variables d'environnement optionnelles) et s'annonce automatiquement sur le port local <code>:23080&ndash;23099</code> avec ses <strong>64 outils</strong>.
+        <code>hyperliquid-mcp</code> s'installe en un clic depuis le catalogue <a href="https://github.com/DeamonDev888/mcp-control" target="_blank" rel="noopener noreferrer"><strong>MCP Control</strong></a> (avec configuration guidée des 5 variables d'environnement optionnelles) et s'annonce automatiquement sur le port local <code>:23080&ndash;23099</code> avec ses <strong>64 outils</strong>. Cliquez sur n'importe quelle capture pour ouvrir MCP Control.
       </p>
       <div class="gallery">
         <figure class="shot">
-          <img src="assets/mcp-control-catalog.png" alt="Fiche catalogue MCP Control pour Hyperliquid MCP v0.2.2" loading="lazy" />
-          <figcaption>Installation en 1 clic dans le catalogue <strong>MCP Control</strong> (<code>v0.2.2</code> · Rust · 5 variables optionnelles)</figcaption>
+          <a href="https://github.com/DeamonDev888/mcp-control" target="_blank" rel="noopener noreferrer" title="Installer Hyperliquid MCP avec MCP Control">
+            <img src="assets/mcp-control-catalog.png" alt="Fiche catalogue MCP Control pour Hyperliquid MCP v0.2.2" loading="lazy" />
+          </a>
+          <figcaption>Installation en 1 clic dans le catalogue <a href="https://github.com/DeamonDev888/mcp-control" target="_blank" rel="noopener noreferrer"><strong>MCP Control</strong></a> (<code>v0.2.2</code> · Rust · 5 variables optionnelles)</figcaption>
         </figure>
         <figure class="shot">
-          <img src="assets/mcp-control-panel.png" alt="Tableau de bord MCP Control avec le serveur hyperliquid actif" loading="lazy" />
+          <a href="https://github.com/DeamonDev888/mcp-control" target="_blank" rel="noopener noreferrer" title="Voir Hyperliquid MCP dans MCP Control">
+            <img src="assets/mcp-control-panel.png" alt="Tableau de bord MCP Control avec le serveur hyperliquid actif" loading="lazy" />
+          </a>
           <figcaption>Détection automatique dans la liste des <strong>Serveurs locaux</strong> MCP Control</figcaption>
         </figure>
         <figure class="shot">
-          <img src="assets/mcp-control-card.png" alt="Carte serveur actif hyperliquid-mcp avec 64 outils et latence 2ms" loading="lazy" />
+          <a href="https://github.com/DeamonDev888/mcp-control" target="_blank" rel="noopener noreferrer" title="Gérer Hyperliquid MCP dans MCP Control">
+            <img src="assets/mcp-control-card.png" alt="Carte serveur actif hyperliquid-mcp avec 64 outils et latence 2ms" loading="lazy" />
+          </a>
           <figcaption>Serveur actif : <strong>64 outils</strong>, statut <code>ON</code>, latence <code>2ms</code>, badge <code>LiteMCP</code></figcaption>
         </figure>
       </div>
+      <img class="arch-svg" src="assets/architecture.svg" alt="Architecture hyperliquid-mcp : Clients → LiteMCP → Hyperliquid L1" loading="lazy" />
     </section>
 
     <section id="install">
