@@ -147,19 +147,27 @@
       color: #f6e7c1;
       font-size: 0.94rem;
     }
+    .hero-banner {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+      margin-bottom: 20px;
+    }
     .gallery {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 24px;
-      margin: 20px 0 8px;
+      align-items: center;
+      gap: 28px;
+      margin: 22px 0 12px;
     }
     .shot {
       margin: 0;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
     }
     .shot a {
       display: inline-block;
@@ -202,6 +210,7 @@
 <body>
   <div class="container">
     <header>
+      <img class="hero-banner" src="assets/banner.svg" alt="hyperliquid-mcp — Serveur MCP Rust pour Hyperliquid" />
       <div class="badges">
         <span class="badge">v0.2.2</span>
         <span class="badge">Rust · LiteMCP 0.12.7</span>
@@ -210,14 +219,14 @@
         <span class="badge">MCP Control Ready</span>
         <span class="badge">Zéro async · Zéro unsafe</span>
       </div>
-      <h1>hyperliquid-mcp</h1>
       <p class="subtitle">
         Guide officiel pour <strong>agents IA</strong> et <strong>développeurs</strong> : installez, lancez et pilotez
         Hyperliquid (Perps, Spot, Compte Unifié, TWAP, Scale, Vaults, Staking, Retraits) sur n'importe quel OS
         via un simple endpoint HTTP JSON-RPC <code>POST /mcp</code>.
       </p>
       <div class="actions">
-        <a class="btn btn-primary" href="skill.md">📄 Version Agent (skill.md)</a>
+        <a class="btn btn-primary" href="https://github.com/DeamonDev888/mcp-control" target="_blank" rel="noopener noreferrer">⚡ Ouvrir MCP Control</a>
+        <a class="btn" href="skill.md">📄 Version Agent (skill.md)</a>
         <a class="btn" href="https://github.com/DeamonDev888/hyperliquid-mcp#readme">📖 README complet</a>
         <a class="btn" href="https://github.com/DeamonDev888/hyperliquid-mcp/releases/latest">⬇ Releases 3 OS</a>
         <a class="btn" href="https://crates.io/crates/litemcp-hyperliquid">📦 crates.io</a>
@@ -250,6 +259,10 @@
           <figcaption>Serveur actif : <strong>64 outils</strong>, statut <code>ON</code>, latence <code>2ms</code>, badge <code>LiteMCP</code></figcaption>
         </figure>
       </div>
+    </section>
+
+    <section id="architecture">
+      <h2>Architecture</h2>
       <img class="arch-svg" src="assets/architecture.svg" alt="Architecture hyperliquid-mcp : Clients → LiteMCP → Hyperliquid L1" loading="lazy" />
     </section>
 
