@@ -67,6 +67,8 @@ impl HyperliquidClient {
         let status = resp.status().as_u16();
         let body = resp
             .body_mut()
+            .with_config()
+            .limit(64 * 1024 * 1024)
             .read_to_string()
             .map_err(|e| ToolError::upstream(format!("Failed reading stats response: {e}")))?;
         if status == 429 {
