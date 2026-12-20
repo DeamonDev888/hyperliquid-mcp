@@ -3,6 +3,9 @@
 > Machine-readable quickstart for AI agents, trading bots, and automation scripts.
 > Version: v0.2.2
 > Repository: https://github.com/DeamonDev888/hyperliquid-mcp
+> Full README (rendered): https://github.com/DeamonDev888/hyperliquid-mcp#readme
+> Full README (raw Markdown for agents): https://raw.githubusercontent.com/DeamonDev888/hyperliquid-mcp/main/README.md
+> Web Docs (GitHub Pages): https://deamondev888.github.io/hyperliquid-mcp/
 > Crates.io: https://crates.io/crates/litemcp-hyperliquid
 > Releases: https://github.com/DeamonDev888/hyperliquid-mcp/releases/latest
 > Transport: Streamable HTTP stateless JSON-RPC (`POST http://127.0.0.1:<port>/mcp`)
@@ -116,3 +119,12 @@ Trading (14): trade_market_order, trade_limit_order, trade_trigger_order, trade_
 Transfers & Sub-Accounts (9): transfer_usd_class, transfer_usd_send, transfer_spot_send, transfer_withdraw, sub_account_create, sub_account_transfer, sub_account_spot_transfer, account_set_abstraction, builder_approve_fee
 DeFi & Raw (10): vault_list, vault_details, vault_user_equities, vault_transfer, staking_summary, staking_delegations, staking_rewards, staking_delegate, leaderboard_get, hyperliquid_raw_info
 Resource (1): hyperliquid://status
+
+## 6. Where to Read the Full README & Documentation
+
+When you need full client snippets (Python, TypeScript/Node.js, Rust), leverage/margin tier tables, security model details, MCP Control integration screenshots, or changelog notes, consult the README:
+
+- **GitHub README (rendered):** https://github.com/DeamonDev888/hyperliquid-mcp#readme
+- **GitHub README (raw Markdown — best for `curl`/fetch by agents):** https://raw.githubusercontent.com/DeamonDev888/hyperliquid-mcp/main/README.md
+- **Local repository path (if cloned):** `README.md` at the repository root (screenshots in `docs/assets/`)
+- **Interactive Web Guide (GitHub Pages):** https://deamondev888.github.io/hyperliquid-mcp/

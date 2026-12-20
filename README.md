@@ -16,6 +16,14 @@
 
 ---
 
+## Aperçu dans MCP Control
+
+| Installation en 1 clic (Catalogue MCP Control) | Tableau de bord MCP Control | Carte serveur actif (`64 outils · 2ms`) |
+| :---: | :---: | :---: |
+| ![Installation Hyperliquid MCP dans le catalogue MCP Control](docs/assets/mcp-control-catalog.png) | ![Hyperliquid MCP dans le tableau de bord MCP Control](docs/assets/mcp-control-panel.png) | ![Carte serveur actif Hyperliquid MCP (v0.2.2, LiteMCP, 64 outils)](docs/assets/mcp-control-card.png) |
+
+---
+
 ## Installation (Windows, macOS, Linux)
 
 ### Option 1 — Via Cargo (crates.io)
