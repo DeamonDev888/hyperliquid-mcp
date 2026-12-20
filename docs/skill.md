@@ -1,7 +1,7 @@
 # hyperliquid-mcp — Agent Execution Guide (Windows, macOS, Linux)
 
 > Machine-readable quickstart for AI agents, trading bots, and automation scripts.
-> Version: v0.2.2
+> Version: v0.2.3
 > Repository: https://github.com/DeamonDev888/hyperliquid-mcp
 > Full README (rendered): https://github.com/DeamonDev888/hyperliquid-mcp#readme
 > Full README (raw Markdown for agents): https://raw.githubusercontent.com/DeamonDev888/hyperliquid-mcp/main/README.md

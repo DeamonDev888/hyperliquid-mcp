@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://deamondev888.github.io/hyperliquid-mcp/">
-    <img src="docs/assets/banner.svg" alt="hyperliquid-mcp — Serveur MCP Rust pour Hyperliquid" width="100%" />
+    <img src="https://raw.githubusercontent.com/DeamonDev888/hyperliquid-mcp/main/docs/assets/banner.svg" alt="hyperliquid-mcp — Serveur MCP Rust pour Hyperliquid" width="100%" />
   </a>
 </p>
 
@@ -34,21 +34,21 @@
 <p align="center">
   <strong>Installation en 1 clic depuis le catalogue MCP Control</strong><br/><br/>
   <a href="https://github.com/DeamonDev888/mcp-control" title="Installer Hyperliquid MCP avec MCP Control">
-    <img src="docs/assets/mcp-control-catalog.png" alt="Installation Hyperliquid MCP dans le catalogue MCP Control" />
+    <img src="https://raw.githubusercontent.com/DeamonDev888/hyperliquid-mcp/main/docs/assets/mcp-control-catalog.png" alt="Installation Hyperliquid MCP dans le catalogue MCP Control" />
   </a>
 </p>
 
 <p align="center">
   <strong>Détection automatique dans le tableau de bord MCP Control</strong><br/><br/>
   <a href="https://github.com/DeamonDev888/mcp-control" title="Voir Hyperliquid MCP dans MCP Control">
-    <img src="docs/assets/mcp-control-panel.png" alt="Hyperliquid MCP dans le tableau de bord MCP Control" />
+    <img src="https://raw.githubusercontent.com/DeamonDev888/hyperliquid-mcp/main/docs/assets/mcp-control-panel.png" alt="Hyperliquid MCP dans le tableau de bord MCP Control" />
   </a>
 </p>
 
 <p align="center">
   <strong>Serveur actif — <code>64 outils</code> · <code>2ms</code> · <code>LiteMCP</code></strong><br/><br/>
   <a href="https://github.com/DeamonDev888/mcp-control" title="Gérer Hyperliquid MCP dans MCP Control">
-    <img src="docs/assets/mcp-control-card.png" alt="Carte serveur actif Hyperliquid MCP (v0.2.2, LiteMCP, 64 outils)" />
+    <img src="https://raw.githubusercontent.com/DeamonDev888/hyperliquid-mcp/main/docs/assets/mcp-control-card.png" alt="Carte serveur actif Hyperliquid MCP (LiteMCP, 64 outils)" />
   </a>
 </p>
 
@@ -57,7 +57,7 @@
 ## Architecture
 
 <p align="center">
-  <img src="docs/assets/architecture.svg" alt="Architecture hyperliquid-mcp : Clients → LiteMCP → Hyperliquid L1" width="100%" />
+  <img src="https://raw.githubusercontent.com/DeamonDev888/hyperliquid-mcp/main/docs/assets/architecture.svg" alt="Architecture hyperliquid-mcp : Clients → LiteMCP → Hyperliquid L1" width="100%" />
 </p>
 
 ---

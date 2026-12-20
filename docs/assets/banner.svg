@@ -50,7 +50,7 @@
   <g transform="translate(190, 56)">
     <text x="0" y="34" fill="#f1fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.8">hyperliquid-mcp</text>
     <rect x="336" y="7" width="76" height="26" rx="13" fill="#50e3c2" fill-opacity="0.14" stroke="#50e3c2" stroke-opacity="0.45" stroke-width="1"/>
-    <text x="374" y="24" text-anchor="middle" fill="#50e3c2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">v0.2.2</text>
+    <text x="374" y="24" text-anchor="middle" fill="#50e3c2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">v0.2.3</text>
 
     <text x="0" y="68" fill="#9fb8c4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="16.5" font-weight="400">
       Serveur MCP Rust ultra-léger &amp; universel pour Hyperliquid — propulsé par LiteMCP
