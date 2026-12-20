@@ -364,8 +364,39 @@ println!("{res}");</code></pre>
       </div>
     </section>
 
+    <section id="leverage">
+      <h2>5. Effets de levier &amp; modes de marge (Perps)</h2>
+      <p>
+        Hyperliquid propose jusqu'à <strong>40x</strong> sur les perpétuels selon la liquidité de l'actif (le Spot est 1x uniquement),
+        avec réduction automatique du levier par paliers (<code>marginTables</code>) sur les grosses positions notionnelles :
+      </p>
+      <table>
+        <thead>
+          <tr><th>Levier max</th><th>Actifs</th><th>Palier gros notionnel</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>40x</strong></td><td><code>BTC</code></td><td>&gt; 150 M$ &rarr; <strong>20x</strong></td></tr>
+          <tr><td><strong>25x</strong></td><td><code>ETH</code></td><td>&gt; 100 M$ &rarr; <strong>15x</strong></td></tr>
+          <tr><td><strong>20x</strong></td><td><code>SOL</code>, <code>XRP</code></td><td>&gt; 40 M$ / 70 M$ &rarr; <strong>10x</strong></td></tr>
+          <tr><td><strong>10x</strong></td><td><code>AVAX</code>, <code>BNB</code>, <code>LTC</code>, <code>ARB</code>, <code>DOGE</code>, <code>SUI</code>, <code>kPEPE</code>, <code>LINK</code>, <code>AAVE</code>&hellip;</td><td>&gt; 3 M$ / 20 M$ &rarr; <strong>5x</strong></td></tr>
+          <tr><td><strong>5x</strong></td><td><code>ATOM</code>, <code>OP</code>, <code>INJ</code>, <code>LDO</code>, <code>STX</code>, <code>SEI</code>, <code>RUNE</code>, <code>ZRO</code>&hellip;</td><td>&mdash;</td></tr>
+          <tr><td><strong>3x</strong></td><td>Mid/small caps (<code>GMX</code>, <code>SNX</code>, <code>KAS</code>, <code>BLUR</code>, <code>TRB</code>&hellip;)</td><td>&mdash;</td></tr>
+        </tbody>
+      </table>
+      <div class="grid">
+        <div class="card">
+          <h3>Mode Cross (<code>is_cross: true</code>)</h3>
+          <p>Collatéral partagé sur tout le compte (Perps ou Compte Unifié). Réduit le risque de liquidation isolée mais expose la marge globale.</p>
+        </div>
+        <div class="card">
+          <h3>Mode Isolated (<code>is_cross: false</code>)</h3>
+          <p>Marge strictement cloisonnée à la position, ajustable à tout moment via <code>trade_update_isolated_margin</code>.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="tools">
-      <h2>5. Catalogue des 64 outils MCP</h2>
+      <h2>6. Catalogue des 64 outils MCP</h2>
       <table>
         <thead>
           <tr><th>Module</th><th>Nb</th><th>Outils</th></tr>

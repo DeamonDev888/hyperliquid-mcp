@@ -299,6 +299,25 @@ Toutes les clés privées en mémoire (y compris les buffers temporaires du CSPR
 
 ---
 
+## Effets de levier & modes de marge (Hyperliquid Perps)
+
+Les perpétuels Hyperliquid offrent jusqu'à **40x de levier** selon l'actif (le Spot est uniquement 1x), avec paliers dynamiques (`marginTables`) pour les grosses positions :
+
+| Levier max | Actifs | Palier gros notionnel |
+|---:|---|---|
+| **40x** | `BTC` | > 150 M USD → **20x** |
+| **25x** | `ETH` | > 100 M USD → **15x** |
+| **20x** | `SOL`, `XRP` | > 40 M / 70 M USD → **10x** |
+| **10x** | `AVAX`, `BNB`, `LTC`, `ARB`, `DOGE`, `SUI`, `kPEPE`, `LINK`, `AAVE`… | > 3 M / 20 M USD → **5x** |
+| **5x** | `ATOM`, `OP`, `INJ`, `LDO`, `STX`, `SEI`, `RUNE`, `ZRO`… | — |
+| **3x** | Mid/small caps (`GMX`, `SNX`, `KAS`, `BLUR`, `TRB`…) | — |
+
+- **Cross (`is_cross: true`, défaut)** : la marge disponible du compte (Perps ou Compte Unifié) est partagée entre toutes les positions.
+- **Isolated (`is_cross: false`)** : marge cloisonnée à la position, ajustable à chaud via `trade_update_isolated_margin`.
+- **Configuration via MCP** : `trade_update_leverage({ "coin": "BTC", "leverage": 10, "is_cross": true })` (consulter les limites en direct via `market_meta`).
+
+---
+
 ## Catalogue complet des 64 outils MCP
 
 | Catégorie | Nombre | Outils |
