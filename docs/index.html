@@ -385,6 +385,10 @@ println!("{res}");</code></pre>
       </table>
       <div class="grid">
         <div class="card">
+          <h3>Long &amp; Short (<code>is_buy</code>)</h3>
+          <p><strong>Long</strong> (<code>is_buy: true</code>) pour profiter de la hausse, <strong>Short</strong> (<code>is_buy: false</code>) pour profiter de la baisse — disponible sur tous les perpétuels avec les mêmes leviers (le Spot reste en 1x au comptant). Fermeture rapide via <code>trade_close_position</code>.</p>
+        </div>
+        <div class="card">
           <h3>Mode Cross (<code>is_cross: true</code>)</h3>
           <p>Collatéral partagé sur tout le compte (Perps ou Compte Unifié). Réduit le risque de liquidation isolée mais expose la marge globale.</p>
         </div>

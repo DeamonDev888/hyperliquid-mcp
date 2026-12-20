@@ -312,9 +312,10 @@ Les perpétuels Hyperliquid offrent jusqu'à **40x de levier** selon l'actif (le
 | **5x** | `ATOM`, `OP`, `INJ`, `LDO`, `STX`, `SEI`, `RUNE`, `ZRO`… | — |
 | **3x** | Mid/small caps (`GMX`, `SNX`, `KAS`, `BLUR`, `TRB`…) | — |
 
+- **Long & Short (Perps)** : sur tous les perpétuels, tu peux ouvrir un **Long** (`is_buy: true`, pari à la hausse) ou un **Short** (`is_buy: false`, pari à la baisse) avec les mêmes leviers (jusqu'à 40x). En **Spot**, seul l'achat/vente au comptant (1x) est disponible.
 - **Cross (`is_cross: true`, défaut)** : la marge disponible du compte (Perps ou Compte Unifié) est partagée entre toutes les positions.
 - **Isolated (`is_cross: false`)** : marge cloisonnée à la position, ajustable à chaud via `trade_update_isolated_margin`.
-- **Configuration via MCP** : `trade_update_leverage({ "coin": "BTC", "leverage": 10, "is_cross": true })` (consulter les limites en direct via `market_meta`).
+- **Configuration via MCP** : `trade_update_leverage({ "coin": "BTC", "leverage": 10, "is_cross": true })`, puis `trade_market_order` / `trade_limit_order` (`is_buy: true` pour Long, `is_buy: false` pour Short) et `trade_close_position` pour fermer.
 
 ---
 
